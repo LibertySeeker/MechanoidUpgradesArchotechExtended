@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+	<name>Mechanoid Upgrades - Archotech Extended</name>
+	<author>tm4</author>
+	<packageId>tm4.MechanoidUpgradesArchotechExtended</packageId>
+	<description>When More Archotech Garbage is active, the archotech crafting recipes from Mechanoid Upgrades - Extended need archotech fragments and no more than half as many mechanoid chips.\n\nThe more standard upgrades need a powerfocus chip and the stronger ones a nano structuring chip. Boss chips from other mods replace some of these when present, so the costs are spread over more bosses: Alpha Mechs, Reinforced Mechanoid2 Extended, Apex Mechanoids, Simple Additions: Starfire Boss, Faction - Orbiters and Mechanoid Mechanitor.\n\nWithout More Archotech Garbage, this mod changes nothing.</description>
+	<supportedVersions>
+		<li>1.7</li>
+	</supportedVersions>
+	<modDependencies>
+		<li>
+			<packageId>GoGaTio.MechanoidUpgrades.Archotech</packageId>
+			<displayName>Mechanoid Upgrades - Archotech</displayName>
+			<steamWorkshopUrl>steam://url/CommunityFilePage/3396928183</steamWorkshopUrl>
+		</li>
+		<li>
+			<packageId>Lanking.MechanoidUpgradesExtended</packageId>
+			<displayName>Mechanoid Upgrades - Extended</displayName>
+			<steamWorkshopUrl>steam://url/CommunityFilePage/3490353776</steamWorkshopUrl>
+		</li>
+	</modDependencies>
+	<loadAfter>
+		<li>GoGaTio.MechanoidUpgrades</li>
+		<li>GoGaTio.MechanoidUpgrades.Archotech</li>
+		<li>Lanking.MechanoidUpgradesExtended</li>
+		<li>rabiosus.autoblink</li>
+		<li>zal.morearchotechgarbage</li>
+		<li>sarg.alphamechs</li>
+		<li>eclair155.reinforcedmechanoid2extended</li>
+	</loadAfter>
+</ModMetaData>

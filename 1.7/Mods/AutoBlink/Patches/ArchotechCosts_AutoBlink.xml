@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+
+	<!-- Auto blink module: fragments -->
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/ThingDef[defName="MU_ArchoModule_AutoBlink"]/costList/*[self::PowerfocusChip or self::NanostructuringChip]</xpath>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThingDef[defName="MU_ArchoModule_AutoBlink"]/costList</xpath>
+		<value>
+			<ArchotechScrap>20</ArchotechScrap>
+		</value>
+	</Operation>
+
+	<!-- Auto blink module: quantum matrix (Alpha Mechs), otherwise psyflux projection (Apex Mechanoids), otherwise nano structuring -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="AM_QuantumMatrixChip"]</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoModule_AutoBlink"]/costList</xpath>
+			<value>
+				<AM_QuantumMatrixChip>1</AM_QuantumMatrixChip>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationConditional">
+			<xpath>/Defs/ThingDef[defName="APM_PsyfluxChip"]</xpath>
+			<match Class="PatchOperationAdd">
+				<xpath>/Defs/ThingDef[defName="MU_ArchoModule_AutoBlink"]/costList</xpath>
+				<value>
+					<APM_PsyfluxChip>1</APM_PsyfluxChip>
+				</value>
+			</match>
+			<nomatch Class="PatchOperationAdd">
+				<xpath>/Defs/ThingDef[defName="MU_ArchoModule_AutoBlink"]/costList</xpath>
+				<value>
+					<NanostructuringChip>1</NanostructuringChip>
+				</value>
+			</nomatch>
+		</nomatch>
+	</Operation>
+
+</Patch>

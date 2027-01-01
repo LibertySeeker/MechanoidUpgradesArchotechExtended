@@ -1,0 +1,509 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+
+	<!-- Fragments. The chips are removed here and added back per item below, because inherited costs cannot be removed from a child -->
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/ThingDef[@Name="MU_ArchoMechUpgradeItem"]/costList/*[self::PowerfocusChip or self::NanostructuringChip]</xpath>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThingDef[@Name="MU_ArchoMechUpgradeItem"]/costList</xpath>
+		<value>
+			<ArchotechScrap>15</ArchotechScrap>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/ThingDef[@Name="MU_ArchoChipItemBase"]/costList/*[self::PowerfocusChip or self::NanostructuringChip]</xpath>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThingDef[@Name="MU_ArchoChipItemBase"]/costList</xpath>
+		<value>
+			<ArchotechScrap>10</ArchotechScrap>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThingDef[@Name="MU_ArchoModuleItemBase"]</xpath>
+		<value>
+			<costList>
+				<ArchotechScrap>12</ArchotechScrap>
+			</costList>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/ThingDef[defName="MU_CargoCell_Archotech"]/costList/*[self::PowerfocusChip or self::NanostructuringChip]</xpath>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThingDef[defName="MU_CargoCell_Archotech"]/costList</xpath>
+		<value>
+			<ArchotechScrap>10</ArchotechScrap>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/ThingDef[defName="MU_ArchoModule_AutoRepair"]/costList/*[self::PowerfocusChip or self::NanostructuringChip]</xpath>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThingDef[defName="MU_ArchoModule_AutoRepair"]/costList</xpath>
+		<value>
+			<ArchotechScrap>15</ArchotechScrap>
+		</value>
+	</Operation>
+
+	<!-- Melee archochip: giganticforce (Reinforced Mechanoid2 Extended), otherwise powerfocus -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="RP_GiganticforceChip"]</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Melee"]</xpath>
+			<value>
+				<costList>
+					<RP_GiganticforceChip>1</RP_GiganticforceChip>
+				</costList>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Melee"]</xpath>
+			<value>
+				<costList>
+					<PowerfocusChip>1</PowerfocusChip>
+				</costList>
+			</value>
+		</nomatch>
+	</Operation>
+
+	<!-- Ranged archochip: ocular harmonizer (Apex Mechanoids), otherwise powerfocus -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="APM_OcularChip"]</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Ranged"]</xpath>
+			<value>
+				<costList>
+					<APM_OcularChip>1</APM_OcularChip>
+				</costList>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Ranged"]</xpath>
+			<value>
+				<costList>
+					<PowerfocusChip>1</PowerfocusChip>
+				</costList>
+			</value>
+		</nomatch>
+	</Operation>
+
+	<!-- Speed archochip: psyflux projection (Apex Mechanoids), otherwise powerfocus -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="APM_PsyfluxChip"]</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Speed"]</xpath>
+			<value>
+				<costList>
+					<APM_PsyfluxChip>1</APM_PsyfluxChip>
+				</costList>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Speed"]</xpath>
+			<value>
+				<costList>
+					<PowerfocusChip>1</PowerfocusChip>
+				</costList>
+			</value>
+		</nomatch>
+	</Operation>
+
+	<!-- Command archochip: psionic coordination (Apex Mechanoids), otherwise powerfocus -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="APM_PsionicChip"]</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Control"]</xpath>
+			<value>
+				<costList>
+					<APM_PsionicChip>1</APM_PsionicChip>
+				</costList>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Control"]</xpath>
+			<value>
+				<costList>
+					<PowerfocusChip>1</PowerfocusChip>
+				</costList>
+			</value>
+		</nomatch>
+	</Operation>
+
+	<!-- Perplexed melee chip and perplexed durability module: powerfocus -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Melee" or defName="MU_PerplexModule_Robust"]</xpath>
+		<value>
+			<costList>
+				<PowerfocusChip>1</PowerfocusChip>
+			</costList>
+		</value>
+	</Operation>
+
+	<!-- Perplexed ranged chip and perplexed ranged module: starfire (Simple Additions: Starfire Boss), otherwise powerfocus -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="SA_StarfireChip"]</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Ranged" or defName="MU_PerplexModule_Ranged"]</xpath>
+			<value>
+				<costList>
+					<SA_StarfireChip>1</SA_StarfireChip>
+				</costList>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Ranged" or defName="MU_PerplexModule_Ranged"]</xpath>
+			<value>
+				<costList>
+					<PowerfocusChip>1</PowerfocusChip>
+				</costList>
+			</value>
+		</nomatch>
+	</Operation>
+
+	<!-- Perplexed speed chip: tychfor datachip (Faction - Orbiters), otherwise powerfocus -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="TychforMechPrint"]</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Speed"]</xpath>
+			<value>
+				<costList>
+					<TychforMechPrint>1</TychforMechPrint>
+				</costList>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Speed"]</xpath>
+			<value>
+				<costList>
+					<PowerfocusChip>1</PowerfocusChip>
+				</costList>
+			</value>
+		</nomatch>
+	</Operation>
+
+	<!-- Perplexed command chip: tychfor castechip (Faction - Orbiters), otherwise powerfocus -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="TychforCasteChip"]</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Control"]</xpath>
+			<value>
+				<costList>
+					<TychforCasteChip>1</TychforCasteChip>
+				</costList>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Control"]</xpath>
+			<value>
+				<costList>
+					<PowerfocusChip>1</PowerfocusChip>
+				</costList>
+			</value>
+		</nomatch>
+	</Operation>
+
+	<!-- Perplexed melee module: giganticforce (Reinforced Mechanoid2 Extended), otherwise powerfocus -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="RP_GiganticforceChip"]</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexModule_Melee"]</xpath>
+			<value>
+				<costList>
+					<RP_GiganticforceChip>1</RP_GiganticforceChip>
+				</costList>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexModule_Melee"]</xpath>
+			<value>
+				<costList>
+					<PowerfocusChip>1</PowerfocusChip>
+				</costList>
+			</value>
+		</nomatch>
+	</Operation>
+
+	<!-- Perplex turret: ocular harmonizer (Apex Mechanoids), otherwise powerfocus -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="APM_OcularChip"]</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexTurret"]</xpath>
+			<value>
+				<costList>
+					<APM_OcularChip>1</APM_OcularChip>
+				</costList>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexTurret"]</xpath>
+			<value>
+				<costList>
+					<PowerfocusChip>1</PowerfocusChip>
+				</costList>
+			</value>
+		</nomatch>
+	</Operation>
+
+	<!-- Comprehensive work chip: quantum computing (Mechanoid Mechanitor), otherwise nano structuring -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MAP_QuantumComputingChip"]</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_ComprehensiveWork"]</xpath>
+			<value>
+				<costList>
+					<MAP_QuantumComputingChip>1</MAP_QuantumComputingChip>
+				</costList>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_ComprehensiveWork"]</xpath>
+			<value>
+				<costList>
+					<NanostructuringChip>1</NanostructuringChip>
+				</costList>
+			</value>
+		</nomatch>
+	</Operation>
+
+	<!-- Melee archomodule: nano structuring -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThingDef[defName="MU_ArchoModule_Melee"]</xpath>
+		<value>
+			<costList>
+				<NanostructuringChip>1</NanostructuringChip>
+			</costList>
+		</value>
+	</Operation>
+
+	<!-- Ranged archomodule: hyper-linkage (Alpha Mechs), otherwise nano structuring -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="AM_HyperLinkageChip"]</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoModule_Ranged"]</xpath>
+			<value>
+				<costList>
+					<AM_HyperLinkageChip>1</AM_HyperLinkageChip>
+				</costList>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoModule_Ranged"]</xpath>
+			<value>
+				<costList>
+					<NanostructuringChip>1</NanostructuringChip>
+				</costList>
+			</value>
+		</nomatch>
+	</Operation>
+
+	<!-- Durability archomodule and archotech shield module: crystallization (Reinforced Mechanoid2 Extended), otherwise hyper-linkage (Alpha Mechs), otherwise nano structuring -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="RP_CrystallizationChip"]</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoModule_Robust" or defName="MU_Module_Shield_Archo"]</xpath>
+			<value>
+				<costList>
+					<RP_CrystallizationChip>1</RP_CrystallizationChip>
+				</costList>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationConditional">
+			<xpath>/Defs/ThingDef[defName="AM_HyperLinkageChip"]</xpath>
+			<match Class="PatchOperationAdd">
+				<xpath>/Defs/ThingDef[defName="MU_ArchoModule_Robust" or defName="MU_Module_Shield_Archo"]</xpath>
+				<value>
+					<costList>
+						<AM_HyperLinkageChip>1</AM_HyperLinkageChip>
+					</costList>
+				</value>
+			</match>
+			<nomatch Class="PatchOperationAdd">
+				<xpath>/Defs/ThingDef[defName="MU_ArchoModule_Robust" or defName="MU_Module_Shield_Archo"]</xpath>
+				<value>
+					<costList>
+						<NanostructuringChip>1</NanostructuringChip>
+					</costList>
+				</value>
+			</nomatch>
+		</nomatch>
+	</Operation>
+
+	<!-- Psychic shock inducer: stellar processing (Alpha Mechs), otherwise nano structuring -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="AM_StellarProcessingChip"]</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoInducer_PsychicShock"]</xpath>
+			<value>
+				<costList>
+					<AM_StellarProcessingChip>1</AM_StellarProcessingChip>
+				</costList>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoInducer_PsychicShock"]</xpath>
+			<value>
+				<costList>
+					<NanostructuringChip>1</NanostructuringChip>
+				</costList>
+			</value>
+		</nomatch>
+	</Operation>
+
+	<!-- Psychic insanity inducer: extrasensory amplification (Apex Mechanoids), otherwise stellar processing (Alpha Mechs), otherwise nano structuring -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="APM_ExtraChip"]</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoInducer_PsychicInsanity"]</xpath>
+			<value>
+				<costList>
+					<APM_ExtraChip>1</APM_ExtraChip>
+				</costList>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationConditional">
+			<xpath>/Defs/ThingDef[defName="AM_StellarProcessingChip"]</xpath>
+			<match Class="PatchOperationAdd">
+				<xpath>/Defs/ThingDef[defName="MU_ArchoInducer_PsychicInsanity"]</xpath>
+				<value>
+					<costList>
+						<AM_StellarProcessingChip>1</AM_StellarProcessingChip>
+					</costList>
+				</value>
+			</match>
+			<nomatch Class="PatchOperationAdd">
+				<xpath>/Defs/ThingDef[defName="MU_ArchoInducer_PsychicInsanity"]</xpath>
+				<value>
+					<costList>
+						<NanostructuringChip>1</NanostructuringChip>
+					</costList>
+				</value>
+			</nomatch>
+		</nomatch>
+	</Operation>
+
+	<!-- Archoteleporter: stellar processing (Alpha Mechs), otherwise psyflux projection (Apex Mechanoids), otherwise nano structuring -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="AM_StellarProcessingChip"]</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoTeleporter"]</xpath>
+			<value>
+				<costList>
+					<AM_StellarProcessingChip>1</AM_StellarProcessingChip>
+				</costList>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationConditional">
+			<xpath>/Defs/ThingDef[defName="APM_PsyfluxChip"]</xpath>
+			<match Class="PatchOperationAdd">
+				<xpath>/Defs/ThingDef[defName="MU_ArchoTeleporter"]</xpath>
+				<value>
+					<costList>
+						<APM_PsyfluxChip>1</APM_PsyfluxChip>
+					</costList>
+				</value>
+			</match>
+			<nomatch Class="PatchOperationAdd">
+				<xpath>/Defs/ThingDef[defName="MU_ArchoTeleporter"]</xpath>
+				<value>
+					<costList>
+						<NanostructuringChip>1</NanostructuringChip>
+					</costList>
+				</value>
+			</nomatch>
+		</nomatch>
+	</Operation>
+
+	<!-- Archotech cargo cell: circulation (Reinforced Mechanoid2 Extended), otherwise powerfocus -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="RP_CirculationChip"]</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_CargoCell_Archotech"]/costList</xpath>
+			<value>
+				<RP_CirculationChip>1</RP_CirculationChip>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_CargoCell_Archotech"]/costList</xpath>
+			<value>
+				<PowerfocusChip>1</PowerfocusChip>
+			</value>
+		</nomatch>
+	</Operation>
+
+	<!-- Auto repair module: quantum matrix (Alpha Mechs), otherwise nano structuring + powerfocus -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="AM_QuantumMatrixChip"]</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoModule_AutoRepair"]/costList</xpath>
+			<value>
+				<AM_QuantumMatrixChip>1</AM_QuantumMatrixChip>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoModule_AutoRepair"]/costList</xpath>
+			<value>
+				<NanostructuringChip>1</NanostructuringChip>
+				<PowerfocusChip>1</PowerfocusChip>
+			</value>
+		</nomatch>
+	</Operation>
+
+	<!-- Perplex repeater and archo exterminator: no chips in the original recipe. They do not inherit costs, so they need their own fragments -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThingDef[defName="MU_PerplexRepeater"]/costList</xpath>
+		<value>
+			<ArchotechScrap>15</ArchotechScrap>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThingDef[defName="MU_ArchoExterminator"]/costList</xpath>
+		<value>
+			<ArchotechScrap>30</ArchotechScrap>
+		</value>
+	</Operation>
+
+	<!-- Upgrades extractor: no chips in the original recipe -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/RecipeDef[defName="Make_Extractor"]/ingredients</xpath>
+		<value>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>ArchotechScrap</li>
+					</thingDefs>
+				</filter>
+				<count>2</count>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/RecipeDef[defName="Make_Extractor"]/fixedIngredientFilter/thingDefs</xpath>
+		<value>
+			<li>ArchotechScrap</li>
+		</value>
+	</Operation>
+
+	<!-- Upgrade extractor lance: no chips in the original recipe -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/RecipeDef[defName="Make_ExtractorLance"]/ingredients</xpath>
+		<value>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>ArchotechScrap</li>
+					</thingDefs>
+				</filter>
+				<count>5</count>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/RecipeDef[defName="Make_ExtractorLance"]/fixedIngredientFilter/thingDefs</xpath>
+		<value>
+			<li>ArchotechScrap</li>
+		</value>
+	</Operation>
+
+</Patch>
