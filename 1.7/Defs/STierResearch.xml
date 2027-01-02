@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Unlocks every S tier upgrade -->
+<Defs>
+	<ResearchProjectDef>
+		<defName>MUAE_STierUpgrades</defName>
+		<label>S tier upgrades</label>
+		<description>Push advanced mechanoid upgrades to the limit of what ultratech can do. Unlocks S tier chips, modules, armor and shields, which sit between A tier and archotech.</description>
+		<techLevel>Ultra</techLevel>
+		<baseCost>3000</baseCost>
+		<requiresMechanitor>true</requiresMechanitor>
+		<requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+		<requiredResearchFacilities>
+			<li>MultiAnalyzer</li>
+		</requiredResearchFacilities>
+		<tab>MU</tab>
+		<prerequisites>
+			<li>MU_AdvancedChips</li>
+			<li>MU_AdvancedModules</li>
+			<li>MU_AdvancedArmor</li>
+			<li>MU_AdvancedShields</li>
+		</prerequisites>
+		<researchViewX>9.00</researchViewX>
+		<researchViewY>2.10</researchViewY>
+	</ResearchProjectDef>
+</Defs>

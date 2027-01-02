@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+	<!-- How many archotech fragments a salvaged mechanoid gives.
+	     The most it can give is its tier. Basic mechs are tier 0 and give nothing.
+	     From guaranteedSkill upward, a worker always gets guaranteedFragments. The rest of the tier comes on average as:
+	       rest x mastery ^ (tier x difficultyPerTier)
+	       mastery = (Crafting / 20) x (mechanoid shredding efficiency / full efficiency), never more than 1 -->
+	<ArchotechSalvage.FragmentSalvageDef>
+		<defName>MUAE_FragmentSalvage</defName>
+		<label>archotech fragment salvage</label>
+		<fragment>ArchotechScrap</fragment>
+		<recipes>
+			<li>SalvageCorpseMechanoidArchotech</li>
+		</recipes>
+
+		<!-- 1.25 is what Crafting 20 gives. With Vanilla Skills Expanded, level 20 of the Disassembler expertise adds another 1.0. -->
+		<fullEfficiency>1.25</fullEfficiency>
+		<fullEfficiencyWithExpertise>2.25</fullEfficiencyWithExpertise>
+		<expertiseMod>vanillaexpanded.skills</expertiseMod>
+		<difficultyPerTier>0.5</difficultyPerTier>
+		<guaranteedSkill>10</guaranteedSkill>
+		<guaranteedFragments>1</guaranteedFragments>
+		<maxTier>5</maxTier>
+
+		<!-- Tier of the research that unlocks gestating the mech. Any other project counts as one above the best of these it builds on. -->
+		<researchTiers>
+			<BasicMechtech>0</BasicMechtech>
+			<StandardMechtech>1</StandardMechtech>
+			<HighMechtech>2</HighMechtech>
+			<UltraMechtech>3</UltraMechtech>
+		</researchTiers>
+
+		<!-- For mechs nobody can gestate, unless they are listed below. -->
+		<weightClassTiers>
+			<Light>0</Light>
+			<Medium>1</Medium>
+			<Heavy>2</Heavy>
+			<UltraHeavy>3</UltraHeavy>
+		</weightClassTiers>
+
+		<!-- Exceptions by mech. They win over everything above. -->
+		<mechTiers>
+			<Mech_Apocriton>4</Mech_Apocriton>
+			<!-- Bosses. They stay at 4 even if another mod moves their research. -->
+			<RM_Mech_Caretaker>4</RM_Mech_Caretaker>
+			<RM_Mech_Wraith>4</RM_Mech_Wraith>
+			<RM_Mech_Locust>4</RM_Mech_Locust>
+			<!-- Made by other mechs in a fight, so they would be endless fragments. -->
+			<Mech_WarUrchin>0</Mech_WarUrchin>
+			<AM_Mech_Guttersnipe>0</AM_Mech_Guttersnipe>
+			<IM_Mech_Ripperling>0</IM_Mech_Ripperling>
+			<APM_Mech_Satellite>0</APM_Mech_Satellite>
+			<!-- Alpha Mechs: enemy versions match the ones you can gestate, and advanced versions are one higher. -->
+			<VFE_Mech_Daggersnout>1</VFE_Mech_Daggersnout>
+			<VFE_Mech_Aura>2</VFE_Mech_Aura>
+			<VFE_Mech_Fireworm>3</VFE_Mech_Fireworm>
+			<VFE_Mech_Goliath>3</VFE_Mech_Goliath>
+			<VFE_Mech_Phalanx>3</VFE_Mech_Phalanx>
+			<VFE_Mech_Siegebreaker>4</VFE_Mech_Siegebreaker>
+			<VFE_Mech_Advanced_Daggersnout>2</VFE_Mech_Advanced_Daggersnout>
+			<VFE_Mech_Advanced_Aura>3</VFE_Mech_Advanced_Aura>
+			<VFE_Mech_Advanced_Fireworm>4</VFE_Mech_Advanced_Fireworm>
+			<VFE_Mech_Advanced_Goliath>4</VFE_Mech_Advanced_Goliath>
+			<VFE_Mech_Advanced_Phalanx>4</VFE_Mech_Advanced_Phalanx>
+			<VFE_Mech_Advanced_Siegebreaker>5</VFE_Mech_Advanced_Siegebreaker>
+			<VFE_Mech_Advanced_Daggersnout_PlayerControlled>2</VFE_Mech_Advanced_Daggersnout_PlayerControlled>
+			<VFE_Mech_Advanced_Aura_PlayerControlled>3</VFE_Mech_Advanced_Aura_PlayerControlled>
+			<AM_Mech_Advanced_PristineSlurrypede_PlayerControlled>3</AM_Mech_Advanced_PristineSlurrypede_PlayerControlled>
+			<VFE_Mech_Advanced_Fireworm_PlayerControlled>4</VFE_Mech_Advanced_Fireworm_PlayerControlled>
+			<VFE_Mech_Advanced_Goliath_PlayerControlled>4</VFE_Mech_Advanced_Goliath_PlayerControlled>
+			<VFE_Mech_Advanced_Phalanx_PlayerControlled>4</VFE_Mech_Advanced_Phalanx_PlayerControlled>
+			<VFE_Mech_Advanced_Siegebreaker_PlayerControlled>5</VFE_Mech_Advanced_Siegebreaker_PlayerControlled>
+		</mechTiers>
+	</ArchotechSalvage.FragmentSalvageDef>
+
+</Defs>

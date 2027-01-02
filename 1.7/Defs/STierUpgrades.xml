@@ -1,0 +1,1299 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- S tier: same boss chip as tier A, more material and advanced components. Pictures are loaded from Mechanoid Upgrades. -->
+<Defs>
+	<ThingDef ParentName="MU_AdvancedChipItemBase">
+		<defName>MU_MechChip_Melee_S</defName>
+		<label>melee chip tier S</label>
+		<description>A small chip, that can be installed into mechanoid brain. Gives a very large melee hit chance increase.</description>
+		<uiIconPath>UI/MechanoidUpgrades/MechChips/MU_MechChip_Melee_S</uiIconPath>
+		<graphicData>
+			<texPath>Things/Item/MechanoidUpgrade/MU_MechChip_Melee</texPath>
+		</graphicData>
+		<comps>
+			<li Class="MU.CompProperties_MechUpgrade">
+				<upgradeDef>MU_MechChip_Melee_S</upgradeDef>
+			</li>
+		</comps>
+		<statBases>
+			<WorkToMake>18000</WorkToMake>
+		</statBases>
+		<costList Inherit="False">
+			<SignalChip>1</SignalChip>
+			<Plasteel>20</Plasteel>
+			<Gold>5</Gold>
+			<ComponentSpacer>2</ComponentSpacer>
+		</costList>
+		<recipeMaker>
+			<researchPrerequisite>MUAE_STierUpgrades</researchPrerequisite>
+			<recipeUsers Inherit="False">
+				<li>MU_AdvancedUpgradesAssembler</li>
+			</recipeUsers>
+			<skillRequirements>
+				<Crafting>10</Crafting>
+			</skillRequirements>
+		</recipeMaker>
+		<techLevel>Ultra</techLevel>
+		<thingSetMakerTags Inherit="False">
+			<li>MU_SuperUpgrades</li>
+		</thingSetMakerTags>
+		<tradeTags Inherit="False">
+			<li>MU_Upgrade</li>
+			<li>MU_SuperUpgrade</li>
+		</tradeTags>
+	</ThingDef>
+	<MU.MechUpgradeDef ParentName="MU_MeleeChipBase">
+		<defName>MU_MechChip_Melee_S</defName>
+		<label>melee chip tier S</label>
+		<description>A small chip, that can be installed into mechanoid brain. Gives a very large melee hit chance increase.</description>
+		<uiIconPath>UI/MechanoidUpgrades/MechChips/MU_MechChip_Melee_S</uiIconPath>
+		<statOffsets>
+			<MeleeHitChance>16</MeleeHitChance>
+		</statOffsets>
+		<linkedThingDef>MU_MechChip_Melee_S</linkedThingDef>
+		<commonality>0.05</commonality>
+	</MU.MechUpgradeDef>
+	<ThingDef ParentName="MU_AdvancedChipItemBase">
+		<defName>MU_MechChip_Dodge_S</defName>
+		<label>dodge chip tier S</label>
+		<description>A small chip, that can be installed into mechanoid brain. Gives a very large melee dodge chance increase.</description>
+		<uiIconPath>UI/MechanoidUpgrades/MechChips/MU_MechChip_Dodge_S</uiIconPath>
+		<graphicData>
+			<texPath>Things/Item/MechanoidUpgrade/MU_MechChip_Dodge</texPath>
+		</graphicData>
+		<comps>
+			<li Class="MU.CompProperties_MechUpgrade">
+				<upgradeDef>MU_MechChip_Dodge_S</upgradeDef>
+			</li>
+		</comps>
+		<statBases>
+			<WorkToMake>18000</WorkToMake>
+		</statBases>
+		<costList Inherit="False">
+			<SignalChip>1</SignalChip>
+			<Plasteel>20</Plasteel>
+			<Gold>5</Gold>
+			<ComponentSpacer>2</ComponentSpacer>
+		</costList>
+		<recipeMaker>
+			<researchPrerequisite>MUAE_STierUpgrades</researchPrerequisite>
+			<recipeUsers Inherit="False">
+				<li>MU_AdvancedUpgradesAssembler</li>
+			</recipeUsers>
+			<skillRequirements>
+				<Crafting>10</Crafting>
+			</skillRequirements>
+		</recipeMaker>
+		<techLevel>Ultra</techLevel>
+		<thingSetMakerTags Inherit="False">
+			<li>MU_SuperUpgrades</li>
+		</thingSetMakerTags>
+		<tradeTags Inherit="False">
+			<li>MU_Upgrade</li>
+			<li>MU_SuperUpgrade</li>
+		</tradeTags>
+	</ThingDef>
+	<MU.MechUpgradeDef ParentName="MU_DodgeChipBase">
+		<defName>MU_MechChip_Dodge_S</defName>
+		<label>dodge chip tier S</label>
+		<description>A small chip, that can be installed into mechanoid brain. Gives a very large melee dodge chance increase.</description>
+		<uiIconPath>UI/MechanoidUpgrades/MechChips/MU_MechChip_Dodge_S</uiIconPath>
+		<statOffsets>
+			<MeleeDodgeChance>24</MeleeDodgeChance>
+		</statOffsets>
+		<linkedThingDef>MU_MechChip_Dodge_S</linkedThingDef>
+		<commonality>0.05</commonality>
+	</MU.MechUpgradeDef>
+	<ThingDef ParentName="MU_AdvancedChipItemBase">
+		<defName>MU_MechChip_Ranged_S</defName>
+		<label>accuracy chip tier S</label>
+		<description>A small chip, that can be installed into mechanoid brain. Gives a very large shooting accuracy increase.</description>
+		<uiIconPath>UI/MechanoidUpgrades/MechChips/MU_MechChip_Ranged_S</uiIconPath>
+		<graphicData>
+			<texPath>Things/Item/MechanoidUpgrade/MU_MechChip_Ranged</texPath>
+		</graphicData>
+		<comps>
+			<li Class="MU.CompProperties_MechUpgrade">
+				<upgradeDef>MU_MechChip_Ranged_S</upgradeDef>
+			</li>
+		</comps>
+		<statBases>
+			<WorkToMake>18000</WorkToMake>
+		</statBases>
+		<costList Inherit="False">
+			<SignalChip>1</SignalChip>
+			<Plasteel>20</Plasteel>
+			<Gold>5</Gold>
+			<ComponentSpacer>2</ComponentSpacer>
+		</costList>
+		<recipeMaker>
+			<researchPrerequisite>MUAE_STierUpgrades</researchPrerequisite>
+			<recipeUsers Inherit="False">
+				<li>MU_AdvancedUpgradesAssembler</li>
+			</recipeUsers>
+			<skillRequirements>
+				<Crafting>10</Crafting>
+			</skillRequirements>
+		</recipeMaker>
+		<techLevel>Ultra</techLevel>
+		<thingSetMakerTags Inherit="False">
+			<li>MU_SuperUpgrades</li>
+		</thingSetMakerTags>
+		<tradeTags Inherit="False">
+			<li>MU_Upgrade</li>
+			<li>MU_SuperUpgrade</li>
+		</tradeTags>
+	</ThingDef>
+	<MU.MechUpgradeDef ParentName="MU_RangedChipBase">
+		<defName>MU_MechChip_Ranged_S</defName>
+		<label>accuracy chip tier S</label>
+		<description>A small chip, that can be installed into mechanoid brain. Gives a very large shooting accuracy increase.</description>
+		<uiIconPath>UI/MechanoidUpgrades/MechChips/MU_MechChip_Ranged_S</uiIconPath>
+		<statOffsets>
+			<ShootingAccuracyPawn>14</ShootingAccuracyPawn>
+		</statOffsets>
+		<linkedThingDef>MU_MechChip_Ranged_S</linkedThingDef>
+		<commonality>0.05</commonality>
+	</MU.MechUpgradeDef>
+	<ThingDef ParentName="MU_AdvancedChipItemBase">
+		<defName>MU_MechChip_Reload_S</defName>
+		<label>reload chip tier S</label>
+		<description>A small chip, that can be installed into mechanoid brain. Gives a very large reload speed increase.</description>
+		<uiIconPath>UI/MechanoidUpgrades/MechChips/MU_MechChip_Reload_S</uiIconPath>
+		<graphicData>
+			<texPath>Things/Item/MechanoidUpgrade/MU_MechChip_Reload</texPath>
+		</graphicData>
+		<comps>
+			<li Class="MU.CompProperties_MechUpgrade">
+				<upgradeDef>MU_MechChip_Reload_S</upgradeDef>
+			</li>
+		</comps>
+		<statBases>
+			<WorkToMake>18000</WorkToMake>
+		</statBases>
+		<costList Inherit="False">
+			<SignalChip>1</SignalChip>
+			<Plasteel>20</Plasteel>
+			<Gold>5</Gold>
+			<ComponentSpacer>2</ComponentSpacer>
+		</costList>
+		<recipeMaker>
+			<researchPrerequisite>MUAE_STierUpgrades</researchPrerequisite>
+			<recipeUsers Inherit="False">
+				<li>MU_AdvancedUpgradesAssembler</li>
+			</recipeUsers>
+			<skillRequirements>
+				<Crafting>10</Crafting>
+			</skillRequirements>
+		</recipeMaker>
+		<techLevel>Ultra</techLevel>
+		<thingSetMakerTags Inherit="False">
+			<li>MU_SuperUpgrades</li>
+		</thingSetMakerTags>
+		<tradeTags Inherit="False">
+			<li>MU_Upgrade</li>
+			<li>MU_SuperUpgrade</li>
+		</tradeTags>
+	</ThingDef>
+	<MU.MechUpgradeDef ParentName="MU_ReloadChipBase">
+		<defName>MU_MechChip_Reload_S</defName>
+		<label>reload chip tier S</label>
+		<description>A small chip, that can be installed into mechanoid brain. Gives a very large reload speed increase.</description>
+		<uiIconPath>UI/MechanoidUpgrades/MechChips/MU_MechChip_Reload_S</uiIconPath>
+		<statFactors>
+			<RangedCooldownFactor>0.45</RangedCooldownFactor>
+		</statFactors>
+		<linkedThingDef>MU_MechChip_Reload_S</linkedThingDef>
+		<commonality>0.05</commonality>
+	</MU.MechUpgradeDef>
+	<ThingDef ParentName="MU_AdvancedChipItemBase">
+		<defName>MU_MechChip_Aiming_S</defName>
+		<label>aiming chip tier S</label>
+		<description>A small chip, that can be installed into mechanoid brain. Gives a very large aiming speed increase.</description>
+		<uiIconPath>UI/MechanoidUpgrades/MechChips/MU_MechChip_Aiming_S</uiIconPath>
+		<graphicData>
+			<texPath>Things/Item/MechanoidUpgrade/MU_MechChip_Aiming</texPath>
+		</graphicData>
+		<comps>
+			<li Class="MU.CompProperties_MechUpgrade">
+				<upgradeDef>MU_MechChip_Aiming_S</upgradeDef>
+			</li>
+		</comps>
+		<statBases>
+			<WorkToMake>18000</WorkToMake>
+		</statBases>
+		<costList Inherit="False">
+			<SignalChip>1</SignalChip>
+			<Plasteel>20</Plasteel>
+			<Gold>5</Gold>
+			<ComponentSpacer>2</ComponentSpacer>
+		</costList>
+		<recipeMaker>
+			<researchPrerequisite>MUAE_STierUpgrades</researchPrerequisite>
+			<recipeUsers Inherit="False">
+				<li>MU_AdvancedUpgradesAssembler</li>
+			</recipeUsers>
+			<skillRequirements>
+				<Crafting>10</Crafting>
+			</skillRequirements>
+		</recipeMaker>
+		<techLevel>Ultra</techLevel>
+		<thingSetMakerTags Inherit="False">
+			<li>MU_SuperUpgrades</li>
+		</thingSetMakerTags>
+		<tradeTags Inherit="False">
+			<li>MU_Upgrade</li>
+			<li>MU_SuperUpgrade</li>
+		</tradeTags>
+	</ThingDef>
+	<MU.MechUpgradeDef ParentName="MU_AimingChipBase">
+		<defName>MU_MechChip_Aiming_S</defName>
+		<label>aiming chip tier S</label>
+		<description>A small chip, that can be installed into mechanoid brain. Gives a very large aiming speed increase.</description>
+		<uiIconPath>UI/MechanoidUpgrades/MechChips/MU_MechChip_Aiming_S</uiIconPath>
+		<statFactors>
+			<AimingDelayFactor>0.45</AimingDelayFactor>
+		</statFactors>
+		<linkedThingDef>MU_MechChip_Aiming_S</linkedThingDef>
+		<commonality>0.05</commonality>
+	</MU.MechUpgradeDef>
+	<ThingDef ParentName="MU_AdvancedChipItemBase">
+		<defName>MU_MechChip_Range_S</defName>
+		<label>range increase chip tier S</label>
+		<description>A small chip, that can be installed into mechanoid brain. Gives a very large ranged weapon range increase.</description>
+		<uiIconPath>UI/MechanoidUpgrades/MechChips/MU_MechChip_Range_S</uiIconPath>
+		<graphicData>
+			<texPath>Things/Item/MechanoidUpgrade/MU_MechChip_Range</texPath>
+		</graphicData>
+		<comps>
+			<li Class="MU.CompProperties_MechUpgrade">
+				<upgradeDef>MU_MechChip_Range_S</upgradeDef>
+			</li>
+		</comps>
+		<statBases>
+			<WorkToMake>18000</WorkToMake>
+		</statBases>
+		<costList Inherit="False">
+			<SignalChip>1</SignalChip>
+			<Plasteel>20</Plasteel>
+			<Gold>5</Gold>
+			<ComponentSpacer>2</ComponentSpacer>
+		</costList>
+		<recipeMaker>
+			<researchPrerequisite>MUAE_STierUpgrades</researchPrerequisite>
+			<recipeUsers Inherit="False">
+				<li>MU_AdvancedUpgradesAssembler</li>
+			</recipeUsers>
+			<skillRequirements>
+				<Crafting>10</Crafting>
+			</skillRequirements>
+		</recipeMaker>
+		<techLevel>Ultra</techLevel>
+		<thingSetMakerTags Inherit="False">
+			<li>MU_SuperUpgrades</li>
+		</thingSetMakerTags>
+		<tradeTags Inherit="False">
+			<li>MU_Upgrade</li>
+			<li>MU_SuperUpgrade</li>
+		</tradeTags>
+	</ThingDef>
+	<MU.MechUpgradeDef ParentName="MU_RangeChipBase">
+		<defName>MU_MechChip_Range_S</defName>
+		<label>range increase chip tier S</label>
+		<description>A small chip, that can be installed into mechanoid brain. Gives a very large ranged weapon range increase.</description>
+		<uiIconPath>UI/MechanoidUpgrades/MechChips/MU_MechChip_Range_S</uiIconPath>
+		<statOffsets>
+			<MU_WeaponRangeFactor>0.45</MU_WeaponRangeFactor>
+		</statOffsets>
+		<linkedThingDef>MU_MechChip_Range_S</linkedThingDef>
+		<commonality>0.05</commonality>
+	</MU.MechUpgradeDef>
+	<ThingDef ParentName="MU_AdvancedChipItemBase">
+		<defName>MU_MechChip_Work_S</defName>
+		<label>work chip tier S</label>
+		<description>A small chip, that can be installed into mechanoid brain. Gives a very large work speed increase.</description>
+		<uiIconPath>UI/MechanoidUpgrades/MechChips/MU_MechChip_Work_S</uiIconPath>
+		<graphicData>
+			<texPath>Things/Item/MechanoidUpgrade/MU_MechChip_Work</texPath>
+		</graphicData>
+		<comps>
+			<li Class="MU.CompProperties_MechUpgrade">
+				<upgradeDef>MU_MechChip_Work_S</upgradeDef>
+			</li>
+		</comps>
+		<statBases>
+			<WorkToMake>18000</WorkToMake>
+		</statBases>
+		<costList Inherit="False">
+			<SignalChip>1</SignalChip>
+			<Plasteel>20</Plasteel>
+			<Gold>5</Gold>
+			<ComponentSpacer>2</ComponentSpacer>
+		</costList>
+		<recipeMaker>
+			<researchPrerequisite>MUAE_STierUpgrades</researchPrerequisite>
+			<recipeUsers Inherit="False">
+				<li>MU_AdvancedUpgradesAssembler</li>
+			</recipeUsers>
+			<skillRequirements>
+				<Crafting>10</Crafting>
+			</skillRequirements>
+		</recipeMaker>
+		<techLevel>Ultra</techLevel>
+		<thingSetMakerTags Inherit="False">
+			<li>MU_SuperUpgrades</li>
+		</thingSetMakerTags>
+		<tradeTags Inherit="False">
+			<li>MU_Upgrade</li>
+			<li>MU_SuperUpgrade</li>
+		</tradeTags>
+	</ThingDef>
+	<MU.MechUpgradeDef ParentName="MU_WorkChipBase">
+		<defName>MU_MechChip_Work_S</defName>
+		<label>work chip tier S</label>
+		<description>A small chip, that can be installed into mechanoid brain. Gives a very large work speed increase.</description>
+		<uiIconPath>UI/MechanoidUpgrades/MechChips/MU_MechChip_Work_S</uiIconPath>
+		<statOffsets>
+			<WorkSpeedGlobal>0.75</WorkSpeedGlobal>
+		</statOffsets>
+		<linkedThingDef>MU_MechChip_Work_S</linkedThingDef>
+		<commonality>0.05</commonality>
+	</MU.MechUpgradeDef>
+	<ThingDef ParentName="MU_AdvancedChipItemBase">
+		<defName>MU_MechChip_Speed_S</defName>
+		<label>speed chip tier S</label>
+		<description>A small chip, that can be installed into mechanoid brain. Gives a very large movement speed increase.</description>
+		<uiIconPath>UI/MechanoidUpgrades/MechChips/MU_MechChip_Speed_S</uiIconPath>
+		<graphicData>
+			<texPath>Things/Item/MechanoidUpgrade/MU_MechChip_Speed</texPath>
+		</graphicData>
+		<comps>
+			<li Class="MU.CompProperties_MechUpgrade">
+				<upgradeDef>MU_MechChip_Speed_S</upgradeDef>
+			</li>
+		</comps>
+		<statBases>
+			<WorkToMake>18000</WorkToMake>
+		</statBases>
+		<costList Inherit="False">
+			<SignalChip>1</SignalChip>
+			<Plasteel>20</Plasteel>
+			<Gold>5</Gold>
+			<ComponentSpacer>2</ComponentSpacer>
+		</costList>
+		<recipeMaker>
+			<researchPrerequisite>MUAE_STierUpgrades</researchPrerequisite>
+			<recipeUsers Inherit="False">
+				<li>MU_AdvancedUpgradesAssembler</li>
+			</recipeUsers>
+			<skillRequirements>
+				<Crafting>10</Crafting>
+			</skillRequirements>
+		</recipeMaker>
+		<techLevel>Ultra</techLevel>
+		<thingSetMakerTags Inherit="False">
+			<li>MU_SuperUpgrades</li>
+		</thingSetMakerTags>
+		<tradeTags Inherit="False">
+			<li>MU_Upgrade</li>
+			<li>MU_SuperUpgrade</li>
+		</tradeTags>
+	</ThingDef>
+	<MU.MechUpgradeDef ParentName="MU_SpeedChipBase">
+		<defName>MU_MechChip_Speed_S</defName>
+		<label>speed chip tier S</label>
+		<description>A small chip, that can be installed into mechanoid brain. Gives a very large movement speed increase.</description>
+		<uiIconPath>UI/MechanoidUpgrades/MechChips/MU_MechChip_Speed_S</uiIconPath>
+		<statFactors>
+			<MoveSpeed>1.4</MoveSpeed>
+		</statFactors>
+		<linkedThingDef>MU_MechChip_Speed_S</linkedThingDef>
+		<commonality>0.05</commonality>
+	</MU.MechUpgradeDef>
+	<ThingDef ParentName="MU_AdvancedChipItemBase">
+		<defName>MU_MechChip_Energy_S</defName>
+		<label>energy chip tier S</label>
+		<description>A small chip, that can be installed into mechanoid brain. Gives a very large energy usage decrease.</description>
+		<uiIconPath>UI/MechanoidUpgrades/MechChips/MU_MechChip_Energy_S</uiIconPath>
+		<graphicData>
+			<texPath>Things/Item/MechanoidUpgrade/MU_MechChip_Energy</texPath>
+		</graphicData>
+		<comps>
+			<li Class="MU.CompProperties_MechUpgrade">
+				<upgradeDef>MU_MechChip_Energy_S</upgradeDef>
+			</li>
+		</comps>
+		<statBases>
+			<WorkToMake>18000</WorkToMake>
+		</statBases>
+		<costList Inherit="False">
+			<SignalChip>1</SignalChip>
+			<Plasteel>20</Plasteel>
+			<Gold>5</Gold>
+			<ComponentSpacer>2</ComponentSpacer>
+		</costList>
+		<recipeMaker>
+			<researchPrerequisite>MUAE_STierUpgrades</researchPrerequisite>
+			<recipeUsers Inherit="False">
+				<li>MU_AdvancedUpgradesAssembler</li>
+			</recipeUsers>
+			<skillRequirements>
+				<Crafting>10</Crafting>
+			</skillRequirements>
+		</recipeMaker>
+		<techLevel>Ultra</techLevel>
+		<thingSetMakerTags Inherit="False">
+			<li>MU_SuperUpgrades</li>
+		</thingSetMakerTags>
+		<tradeTags Inherit="False">
+			<li>MU_Upgrade</li>
+			<li>MU_SuperUpgrade</li>
+		</tradeTags>
+	</ThingDef>
+	<MU.MechUpgradeDef ParentName="MU_EnergyChipBase">
+		<defName>MU_MechChip_Energy_S</defName>
+		<label>energy chip tier S</label>
+		<description>A small chip, that can be installed into mechanoid brain. Gives a very large energy usage decrease.</description>
+		<uiIconPath>UI/MechanoidUpgrades/MechChips/MU_MechChip_Energy_S</uiIconPath>
+		<statFactors>
+			<MechEnergyUsageFactor>0.42</MechEnergyUsageFactor>
+		</statFactors>
+		<linkedThingDef>MU_MechChip_Energy_S</linkedThingDef>
+		<commonality>0.05</commonality>
+	</MU.MechUpgradeDef>
+	<ThingDef ParentName="MU_AdvancedChipItemBase">
+		<defName>MU_MechChip_GastroAnalize_S</defName>
+		<label>gastro-analize chip tier S</label>
+		<description>A small chip, that can be installed into mechanoid brain. Gives cooking speed increase and prevents food poisoning.</description>
+		<uiIconPath>UI/MechanoidUpgrades/MechChips/MU_MechChip_GastroAnalize_S</uiIconPath>
+		<graphicData>
+			<texPath>Things/Item/MechanoidUpgrade/MU_MechChip_GastroAnalize</texPath>
+		</graphicData>
+		<comps>
+			<li Class="MU.CompProperties_MechUpgrade">
+				<upgradeDef>MU_MechChip_GastroAnalize_S</upgradeDef>
+			</li>
+		</comps>
+		<statBases>
+			<WorkToMake>18000</WorkToMake>
+		</statBases>
+		<costList Inherit="False">
+			<SignalChip>1</SignalChip>
+			<Plasteel>20</Plasteel>
+			<Gold>5</Gold>
+			<ComponentSpacer>2</ComponentSpacer>
+		</costList>
+		<recipeMaker>
+			<researchPrerequisite>MUAE_STierUpgrades</researchPrerequisite>
+			<recipeUsers Inherit="False">
+				<li>MU_AdvancedUpgradesAssembler</li>
+			</recipeUsers>
+			<skillRequirements>
+				<Crafting>10</Crafting>
+			</skillRequirements>
+		</recipeMaker>
+		<techLevel>Ultra</techLevel>
+		<thingSetMakerTags Inherit="False">
+			<li>MU_SuperUpgrades</li>
+		</thingSetMakerTags>
+		<tradeTags Inherit="False">
+			<li>MU_Upgrade</li>
+			<li>MU_SuperUpgrade</li>
+		</tradeTags>
+	</ThingDef>
+	<MU.MechUpgradeDef ParentName="MU_GastroAnalizeChipBase">
+		<defName>MU_MechChip_GastroAnalize_S</defName>
+		<label>gastro-analize chip tier S</label>
+		<uiIconPath>UI/MechanoidUpgrades/MechChips/MU_MechChip_GastroAnalize_S</uiIconPath>
+		<description>A small chip, that can be installed into mechanoid brain. Gives cooking speed increase and prevent food poisoning.</description>
+		<statFactors>
+			<FoodPoisonChance>0</FoodPoisonChance>
+			<CookSpeed>1.65</CookSpeed>
+		</statFactors>
+		<linkedThingDef>MU_MechChip_GastroAnalize_S</linkedThingDef>
+		<commonality>0.05</commonality>
+	</MU.MechUpgradeDef>
+	<ThingDef ParentName="MU_AdvancedChipItemBase">
+		<defName>MU_MechChip_Production_S</defName>
+		<label>production chip tier S</label>
+		<graphicData>
+			<texPath>Things/Item/MechanoidUpgrade/MU_MechChip_Production</texPath>
+		</graphicData>
+		<description>A small chip, that can be installed into mechanoid brain. Gives a work speed increase and increases quality of things created by mechanoid.</description>
+		<uiIconPath>UI/MechanoidUpgrades/MechChips/MU_MechChip_Production_S</uiIconPath>
+		<comps>
+			<li Class="MU.CompProperties_MechUpgrade">
+				<upgradeDef>MU_MechChip_Production_S</upgradeDef>
+			</li>
+		</comps>
+		<statBases>
+			<WorkToMake>18000</WorkToMake>
+		</statBases>
+		<costList Inherit="False">
+			<SignalChip>1</SignalChip>
+			<Plasteel>20</Plasteel>
+			<Gold>5</Gold>
+			<ComponentSpacer>2</ComponentSpacer>
+		</costList>
+		<recipeMaker>
+			<researchPrerequisite>MUAE_STierUpgrades</researchPrerequisite>
+			<recipeUsers Inherit="False">
+				<li>MU_AdvancedUpgradesAssembler</li>
+			</recipeUsers>
+			<skillRequirements>
+				<Crafting>10</Crafting>
+			</skillRequirements>
+		</recipeMaker>
+		<techLevel>Ultra</techLevel>
+		<thingSetMakerTags Inherit="False">
+			<li>MU_SuperUpgrades</li>
+		</thingSetMakerTags>
+		<tradeTags Inherit="False">
+			<li>MU_Upgrade</li>
+			<li>MU_SuperUpgrade</li>
+		</tradeTags>
+	</ThingDef>
+	<MU.MechUpgradeDef ParentName="MU_ProductionChipBase">
+		<defName>MU_MechChip_Production_S</defName>
+		<label>production chip tier S</label>
+		<uiIconPath>UI/MechanoidUpgrades/MechChips/MU_MechChip_Production_S</uiIconPath>
+		<description>A small chip, that can be installed into mechanoid brain. Gives a work speed increase and increases quality of things created by mechanoid.</description>
+		<statFactors>
+			<GeneralLaborSpeed>1.4</GeneralLaborSpeed>
+		</statFactors>
+		<statOffsets>
+			<ConstructionSpeed>0.6</ConstructionSpeed>
+		</statOffsets>
+		<linkedThingDef>MU_MechChip_Production_S</linkedThingDef>
+		<comps>
+			<li Class="MU.UpgradeCompProperties_QualityOffset">
+				<offset>1</offset>
+			</li>
+		</comps>
+		<commonality>0.05</commonality>
+	</MU.MechUpgradeDef>
+	<ThingDef ParentName="MU_AdvancedChipItemBase">
+		<defName>MU_MechChip_Medical_S</defName>
+		<label>medical chip tier S</label>
+		<description>A small chip, that can be installed into mechanoid brain. Gives a very large increase to all medical characteristics.</description>
+		<graphicData>
+			<texPath>Things/Item/MechanoidUpgrade/MU_MechChip_Medical</texPath>
+		</graphicData>
+		<uiIconPath>UI/MechanoidUpgrades/MechChips/MU_MechChip_Medical_S</uiIconPath>
+		<comps>
+			<li Class="MU.CompProperties_MechUpgrade">
+				<upgradeDef>MU_MechChip_Medical_S</upgradeDef>
+			</li>
+		</comps>
+		<statBases>
+			<WorkToMake>18000</WorkToMake>
+		</statBases>
+		<costList Inherit="False">
+			<SignalChip>1</SignalChip>
+			<Plasteel>20</Plasteel>
+			<Gold>5</Gold>
+			<ComponentSpacer>2</ComponentSpacer>
+		</costList>
+		<recipeMaker>
+			<researchPrerequisite>MUAE_STierUpgrades</researchPrerequisite>
+			<recipeUsers Inherit="False">
+				<li>MU_AdvancedUpgradesAssembler</li>
+			</recipeUsers>
+			<skillRequirements>
+				<Crafting>10</Crafting>
+			</skillRequirements>
+		</recipeMaker>
+		<techLevel>Ultra</techLevel>
+		<thingSetMakerTags Inherit="False">
+			<li>MU_SuperUpgrades</li>
+		</thingSetMakerTags>
+		<tradeTags Inherit="False">
+			<li>MU_Upgrade</li>
+			<li>MU_SuperUpgrade</li>
+		</tradeTags>
+	</ThingDef>
+	<MU.MechUpgradeDef ParentName="MU_MedicalChipBase">
+		<defName>MU_MechChip_Medical_S</defName>
+		<label>medical chip tier S</label>
+		<description>A small chip, that can be installed into mechanoid brain. Gives a very large increase to all medical characteristics.</description>
+		<uiIconPath>UI/MechanoidUpgrades/MechChips/MU_MechChip_Medical_S</uiIconPath>
+		<statFactors>
+			<MedicalOperationSpeed>1.6</MedicalOperationSpeed>
+			<MedicalTendSpeed>1.7</MedicalTendSpeed>
+		</statFactors>
+		<statOffsets>
+			<MedicalTendQuality>0.85</MedicalTendQuality>
+			<MedicalSurgerySuccessChance>0.35</MedicalSurgerySuccessChance>
+		</statOffsets>
+		<linkedThingDef>MU_MechChip_Medical_S</linkedThingDef>
+		<commonality>0.05</commonality>
+	</MU.MechUpgradeDef>
+	<ThingDef ParentName="MU_AdvancedModuleItemBase">
+		<defName>MU_Module_Repair_S</defName>
+		<label>repair module tier S</label>
+		<description>A special module, that can be installed into mechanoid repair system, making it more efficient.</description>
+		<uiIconPath>UI/MechanoidUpgrades/Modules/MU_Module_Repair_S</uiIconPath>
+		<graphicData>
+			<texPath>Things/Item/MechanoidUpgrade/MU_Module_Repair</texPath>
+		</graphicData>
+		<comps>
+			<li Class="MU.CompProperties_MechUpgrade">
+				<upgradeDef>MU_Module_Repair_S</upgradeDef>
+			</li>
+		</comps>
+		<statBases>
+			<WorkToMake>24000</WorkToMake>
+		</statBases>
+		<costList Inherit="False">
+			<PowerfocusChip>1</PowerfocusChip>
+			<Plasteel>25</Plasteel>
+			<Uranium>20</Uranium>
+			<ComponentSpacer>2</ComponentSpacer>
+		</costList>
+		<recipeMaker>
+			<researchPrerequisite>MUAE_STierUpgrades</researchPrerequisite>
+			<recipeUsers Inherit="False">
+				<li>MU_AdvancedUpgradesAssembler</li>
+			</recipeUsers>
+			<skillRequirements>
+				<Crafting>10</Crafting>
+			</skillRequirements>
+		</recipeMaker>
+		<techLevel>Ultra</techLevel>
+		<thingSetMakerTags Inherit="False">
+			<li>MU_SuperUpgrades</li>
+		</thingSetMakerTags>
+		<tradeTags Inherit="False">
+			<li>MU_Upgrade</li>
+			<li>MU_SuperUpgrade</li>
+		</tradeTags>
+	</ThingDef>
+	<MU.MechUpgradeDef ParentName="MU_RepairModuleBase">
+		<defName>MU_Module_Repair_S</defName>
+		<label>repair module tier S</label>
+		<description>A special module, that can be installed into mechanoid repair system, making it more efficient.</description>
+		<uiIconPath>UI/MechanoidUpgrades/Modules/MU_Module_Repair_S</uiIconPath>
+		<statFactors>
+			<MechEnergyLossPerHP>0.4</MechEnergyLossPerHP>
+		</statFactors>
+		<linkedThingDef>MU_Module_Repair_S</linkedThingDef>
+		<commonality>0.05</commonality>
+	</MU.MechUpgradeDef>
+	<ThingDef ParentName="MU_AdvancedModuleItemBase">
+		<defName>MU_Module_Melee_S</defName>
+		<label>melee damage module tier S</label>
+		<description>A special module, that can be installed into mechanoid, giving a very large melee damage increase.</description>
+		<uiIconPath>UI/MechanoidUpgrades/Modules/MU_Module_Melee_S</uiIconPath>
+		<graphicData>
+			<texPath>Things/Item/MechanoidUpgrade/MU_Module_Melee</texPath>
+		</graphicData>
+		<comps>
+			<li Class="MU.CompProperties_MechUpgrade">
+				<upgradeDef>MU_Module_Melee_S</upgradeDef>
+			</li>
+		</comps>
+		<statBases>
+			<WorkToMake>24000</WorkToMake>
+		</statBases>
+		<costList Inherit="False">
+			<PowerfocusChip>1</PowerfocusChip>
+			<Plasteel>25</Plasteel>
+			<Uranium>20</Uranium>
+			<ComponentSpacer>2</ComponentSpacer>
+		</costList>
+		<recipeMaker>
+			<researchPrerequisite>MUAE_STierUpgrades</researchPrerequisite>
+			<recipeUsers Inherit="False">
+				<li>MU_AdvancedUpgradesAssembler</li>
+			</recipeUsers>
+			<skillRequirements>
+				<Crafting>10</Crafting>
+			</skillRequirements>
+		</recipeMaker>
+		<techLevel>Ultra</techLevel>
+		<thingSetMakerTags Inherit="False">
+			<li>MU_SuperUpgrades</li>
+		</thingSetMakerTags>
+		<tradeTags Inherit="False">
+			<li>MU_Upgrade</li>
+			<li>MU_SuperUpgrade</li>
+		</tradeTags>
+	</ThingDef>
+	<MU.MechUpgradeDef ParentName="MU_MeleeModuleBase">
+		<defName>MU_Module_Melee_S</defName>
+		<label>melee damage module tier S</label>
+		<description>A special module, that can be installed into mechanoid, giving a very large melee damage increase.</description>
+		<uiIconPath>UI/MechanoidUpgrades/Modules/MU_Module_Melee_S</uiIconPath>
+		<statFactors>
+			<MeleeDamageFactor>1.7</MeleeDamageFactor>
+		</statFactors>
+		<linkedThingDef>MU_Module_Melee_S</linkedThingDef>
+		<commonality>0.05</commonality>
+	</MU.MechUpgradeDef>
+	<ThingDef ParentName="MU_AdvancedModuleItemBase">
+		<defName>MU_Module_Ranged_S</defName>
+		<label>ranged damage module tier S</label>
+		<description>A special module, that can be installed into mechanoid ammo control system, giving a very large ranged damage increase.</description>
+		<uiIconPath>UI/MechanoidUpgrades/Modules/MU_Module_Ranged_S</uiIconPath>
+		<graphicData>
+			<texPath>Things/Item/MechanoidUpgrade/MU_Module_Ranged</texPath>
+		</graphicData>
+		<comps>
+			<li Class="MU.CompProperties_MechUpgrade">
+				<upgradeDef>MU_Module_Ranged_S</upgradeDef>
+			</li>
+		</comps>
+		<statBases>
+			<WorkToMake>24000</WorkToMake>
+		</statBases>
+		<costList Inherit="False">
+			<PowerfocusChip>1</PowerfocusChip>
+			<Plasteel>25</Plasteel>
+			<Uranium>20</Uranium>
+			<ComponentSpacer>2</ComponentSpacer>
+		</costList>
+		<recipeMaker>
+			<researchPrerequisite>MUAE_STierUpgrades</researchPrerequisite>
+			<recipeUsers Inherit="False">
+				<li>MU_AdvancedUpgradesAssembler</li>
+			</recipeUsers>
+			<skillRequirements>
+				<Crafting>10</Crafting>
+			</skillRequirements>
+		</recipeMaker>
+		<techLevel>Ultra</techLevel>
+		<thingSetMakerTags Inherit="False">
+			<li>MU_SuperUpgrades</li>
+		</thingSetMakerTags>
+		<tradeTags Inherit="False">
+			<li>MU_Upgrade</li>
+			<li>MU_SuperUpgrade</li>
+		</tradeTags>
+	</ThingDef>
+	<MU.MechUpgradeDef ParentName="MU_RangedModuleBase">
+		<defName>MU_Module_Ranged_S</defName>
+		<label>ranged damage module tier S</label>
+		<description>A special module, that can be installed into mechanoid ammo control system, giving a very large ranged damage increase.</description>
+		<uiIconPath>UI/MechanoidUpgrades/Modules/MU_Module_Ranged_S</uiIconPath>
+		<statFactors>
+			<MU_RangedDamageFactor>1.7</MU_RangedDamageFactor>
+		</statFactors>
+		<linkedThingDef>MU_Module_Ranged_S</linkedThingDef>
+		<commonality>0.05</commonality>
+	</MU.MechUpgradeDef>
+	<ThingDef ParentName="MU_AdvancedModuleItemBase">
+		<defName>MU_Module_Shield_S</defName>
+		<label>shield module tier S</label>
+		<description>A special module, that can be installed into mechanoid shield core, giving a very large max energy increase.</description>
+		<uiIconPath>UI/MechanoidUpgrades/Modules/MU_Module_Shield_S</uiIconPath>
+		<graphicData>
+			<texPath>Things/Item/MechanoidUpgrade/MU_Module_Shield</texPath>
+		</graphicData>
+		<comps>
+			<li Class="MU.CompProperties_MechUpgrade">
+				<upgradeDef>MU_Module_Shield_S</upgradeDef>
+			</li>
+		</comps>
+		<statBases>
+			<WorkToMake>24000</WorkToMake>
+		</statBases>
+		<costList Inherit="False">
+			<PowerfocusChip>1</PowerfocusChip>
+			<Plasteel>25</Plasteel>
+			<Uranium>20</Uranium>
+			<ComponentSpacer>2</ComponentSpacer>
+		</costList>
+		<recipeMaker>
+			<researchPrerequisite>MUAE_STierUpgrades</researchPrerequisite>
+			<recipeUsers Inherit="False">
+				<li>MU_AdvancedUpgradesAssembler</li>
+			</recipeUsers>
+			<skillRequirements>
+				<Crafting>10</Crafting>
+			</skillRequirements>
+		</recipeMaker>
+		<techLevel>Ultra</techLevel>
+		<thingSetMakerTags Inherit="False">
+			<li>MU_SuperUpgrades</li>
+		</thingSetMakerTags>
+		<tradeTags Inherit="False">
+			<li>MU_Upgrade</li>
+			<li>MU_SuperUpgrade</li>
+		</tradeTags>
+	</ThingDef>
+	<MU.MechUpgradeDef ParentName="MU_ShieldModuleBase">
+		<defName>MU_Module_Shield_S</defName>
+		<label>shield module tier S</label>
+		<description>A special module, that can be installed into mechanoid shield core, giving a very large max energy increase.</description>
+		<uiIconPath>UI/MechanoidUpgrades/Modules/MU_Module_Shield_S</uiIconPath>
+		<statFactors>
+			<EnergyShieldEnergyMax>2.75</EnergyShieldEnergyMax>
+		</statFactors>
+		<linkedThingDef>MU_Module_Shield_S</linkedThingDef>
+		<comps>
+			<li Class="MU.UpgradeCompProperties_ShieldUpgrade">
+				<factor>2.75</factor>
+			</li>
+		</comps>
+		<commonality>0.05</commonality>
+	</MU.MechUpgradeDef>
+	<ThingDef ParentName="MU_AdvancedModuleItemBase">
+		<defName>MU_Module_Robust_S</defName>
+		<label>durability module tier S</label>
+		<description>A special module, that can be installed into mechanoid, increasing it's durability.</description>
+		<graphicData>
+			<texPath>Things/Item/MechanoidUpgrade/MU_Module_Robust</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(0.85, 0.85)</drawSize>
+		</graphicData>
+		<comps>
+			<li Class="MU.CompProperties_MechUpgrade">
+				<upgradeDef>MU_Module_Robust_S</upgradeDef>
+			</li>
+		</comps>
+		<statBases>
+			<WorkToMake>24000</WorkToMake>
+		</statBases>
+		<costList Inherit="False">
+			<PowerfocusChip>1</PowerfocusChip>
+			<Plasteel>25</Plasteel>
+			<Uranium>20</Uranium>
+			<ComponentSpacer>2</ComponentSpacer>
+		</costList>
+		<recipeMaker>
+			<researchPrerequisite>MUAE_STierUpgrades</researchPrerequisite>
+			<recipeUsers Inherit="False">
+				<li>MU_AdvancedUpgradesAssembler</li>
+			</recipeUsers>
+			<skillRequirements>
+				<Crafting>10</Crafting>
+			</skillRequirements>
+		</recipeMaker>
+		<techLevel>Ultra</techLevel>
+		<thingSetMakerTags Inherit="False">
+			<li>MU_SuperUpgrades</li>
+		</thingSetMakerTags>
+		<tradeTags Inherit="False">
+			<li>MU_Upgrade</li>
+			<li>MU_SuperUpgrade</li>
+		</tradeTags>
+	</ThingDef>
+	<MU.MechUpgradeDef ParentName="MU_MechModuleBase">
+		<defName>MU_Module_Robust_S</defName>
+		<label>durability module tier S</label>
+		<description>A special module, that can be installed into mechanoid, increasing it's durability.</description>
+		<uiIconPath>Things/Item/MechanoidUpgrade/MU_Module_Robust</uiIconPath>
+		<linkedThingDef>MU_Module_Robust_S</linkedThingDef>
+		<statFactors>
+			<IncomingDamageFactor>0.65</IncomingDamageFactor>
+		</statFactors>
+		<exclusionTags>
+			<li>RobustModule</li>
+		</exclusionTags>
+		<commonality>0.05</commonality>
+	</MU.MechUpgradeDef>
+	<ThingDef ParentName="MU_AdvancedMechShieldItemBase">
+		<defName>MU_Shield_Small_S</defName>
+		<label>small shield tier S</label>
+		<description>A projectile-repulsion device which can be installed into a mechanoid. It will attempt to stop incoming projectiles or shrapnel, but does nothing against melee attacks. It shuts down instantly if hit by EMP.</description>
+		<graphicData>
+			<texPath>Things/Item/MechanoidUpgrade/MU_Shield_Small</texPath>
+			<drawSize>(0.85, 0.85)</drawSize>
+		</graphicData>
+		<uiIconPath>UI/MechanoidUpgrades/Shields/MU_Shield_Small_S</uiIconPath>
+		<statBases>
+			<WorkToMake>24000</WorkToMake>
+		</statBases>
+		<comps>
+			<li Class="MU.CompProperties_MechUpgrade">
+				<upgradeDef>MU_Shield_Small_S</upgradeDef>
+			</li>
+		</comps>
+		<thingCategories Inherit="False">
+			<li>MU_SmallShields</li>
+		</thingCategories>
+		<costList Inherit="False">
+			<PowerfocusChip>1</PowerfocusChip>
+			<ComponentIndustrial>2</ComponentIndustrial>
+			<Plasteel>25</Plasteel>
+			<ComponentSpacer>2</ComponentSpacer>
+		</costList>
+		<recipeMaker>
+			<researchPrerequisite>MUAE_STierUpgrades</researchPrerequisite>
+			<recipeUsers Inherit="False">
+				<li>MU_AdvancedUpgradesAssembler</li>
+			</recipeUsers>
+			<skillRequirements>
+				<Crafting>10</Crafting>
+			</skillRequirements>
+		</recipeMaker>
+		<techLevel>Ultra</techLevel>
+		<thingSetMakerTags Inherit="False">
+			<li>MU_SuperUpgrades</li>
+		</thingSetMakerTags>
+		<tradeTags Inherit="False">
+			<li>MU_Upgrade</li>
+			<li>MU_SuperUpgrade</li>
+		</tradeTags>
+	</ThingDef>
+	<MU.MechUpgradeDef ParentName="MU_SmallShieldBase">
+		<defName>MU_Shield_Small_S</defName>
+		<label>small shield tier S</label>
+		<description>A projectile-repulsion device which can be installed into a mechanoid. It will attempt to stop incoming projectiles or shrapnel, but does nothing against melee attacks. It shuts down instantly if hit by EMP.</description>
+		<uiIconPath>UI/MechanoidUpgrades/Shields/MU_Shield_Small_S</uiIconPath>
+		<linkedThingDef>MU_Shield_Small_S</linkedThingDef>
+		<comps>
+			<li Class="MU.UpgradeCompProperties_Shield">
+				<energyLossPerDamage>0.033</energyLossPerDamage>
+				<energyOnReset>1</energyOnReset>
+				<baseMaxEnergy>2</baseMaxEnergy>
+				<baseEnergyGain>0.14</baseEnergyGain>
+				<startingTicksToReset>1500</startingTicksToReset>
+			</li>
+		</comps>
+		<commonality>0.05</commonality>
+	</MU.MechUpgradeDef>
+	<ThingDef ParentName="MU_AdvancedMechShieldItemBase">
+		<defName>MU_Shield_Medium_S</defName>
+		<label>medium shield tier S</label>
+		<description>A projectile-repulsion device which can be installed into a mechanoid. It will attempt to stop incoming projectiles or shrapnel, but does nothing against melee attacks. It shuts down instantly if hit by EMP.</description>
+		<graphicData>
+			<texPath>Things/Item/MechanoidUpgrade/MU_Shield_Medium</texPath>
+			<drawSize>(0.85, 0.85)</drawSize>
+		</graphicData>
+		<uiIconPath>UI/MechanoidUpgrades/Shields/MU_Shield_Medium_S</uiIconPath>
+		<comps>
+			<li Class="MU.CompProperties_MechUpgrade">
+				<upgradeDef>MU_Shield_Medium_S</upgradeDef>
+			</li>
+		</comps>
+		<thingCategories Inherit="False">
+			<li>MU_MediumShields</li>
+		</thingCategories>
+		<statBases>
+			<WorkToMake>32000</WorkToMake>
+		</statBases>
+		<costList Inherit="False">
+			<PowerfocusChip>1</PowerfocusChip>
+			<ComponentIndustrial>3</ComponentIndustrial>
+			<Plasteel>40</Plasteel>
+			<Steel>40</Steel>
+			<ComponentSpacer>2</ComponentSpacer>
+		</costList>
+		<recipeMaker>
+			<researchPrerequisite>MUAE_STierUpgrades</researchPrerequisite>
+			<recipeUsers Inherit="False">
+				<li>MU_AdvancedUpgradesAssembler</li>
+			</recipeUsers>
+			<skillRequirements>
+				<Crafting>10</Crafting>
+			</skillRequirements>
+		</recipeMaker>
+		<techLevel>Ultra</techLevel>
+		<thingSetMakerTags Inherit="False">
+			<li>MU_SuperUpgrades</li>
+		</thingSetMakerTags>
+		<tradeTags Inherit="False">
+			<li>MU_Upgrade</li>
+			<li>MU_SuperUpgrade</li>
+		</tradeTags>
+	</ThingDef>
+	<MU.MechUpgradeDef ParentName="MU_MediumShieldBase">
+		<defName>MU_Shield_Medium_S</defName>
+		<label>medium shield tier S</label>
+		<description>A projectile-repulsion device which can be installed into a mechanoid. It will attempt to stop incoming projectiles or shrapnel, but does nothing against melee attacks. It shuts down instantly if hit by EMP.</description>
+		<uiIconPath>UI/MechanoidUpgrades/Shields/MU_Shield_Medium_S</uiIconPath>
+		<linkedThingDef>MU_Shield_Medium_S</linkedThingDef>
+		<comps>
+			<li Class="MU.UpgradeCompProperties_Shield">
+				<energyLossPerDamage>0.033</energyLossPerDamage>
+				<energyOnReset>2.25</energyOnReset>
+				<baseMaxEnergy>2.25</baseMaxEnergy>
+				<baseEnergyGain>0.18</baseEnergyGain>
+				<startingTicksToReset>2000</startingTicksToReset>
+				<minDrawSize>1.9</minDrawSize>
+				<maxDrawSize>2.2</maxDrawSize>
+			</li>
+		</comps>
+		<commonality>0.05</commonality>
+	</MU.MechUpgradeDef>
+	<ThingDef ParentName="MU_AdvancedMechShieldItemBase">
+		<defName>MU_Shield_Large_S</defName>
+		<label>large shield tier S</label>
+		<description>A projectile-repulsion device which can be installed into a mechanoid. It will attempt to stop incoming projectiles or shrapnel, but does nothing against melee attacks. It shuts down instantly if hit by EMP.</description>
+		<graphicData>
+			<texPath>Things/Item/MechanoidUpgrade/MU_Shield_Large</texPath>
+			<drawSize>(1, 1)</drawSize>
+		</graphicData>
+		<uiIconPath>UI/MechanoidUpgrades/Shields/MU_Shield_Large_S</uiIconPath>
+		<statBases>
+			<WorkToMake>42000</WorkToMake>
+		</statBases>
+		<comps>
+			<li Class="MU.CompProperties_MechUpgrade">
+				<upgradeDef>MU_Shield_Large_S</upgradeDef>
+			</li>
+		</comps>
+		<thingCategories Inherit="False">
+			<li>MU_LargeShields</li>
+		</thingCategories>
+		<costList Inherit="False">
+			<PowerfocusChip>1</PowerfocusChip>
+			<ComponentSpacer>5</ComponentSpacer>
+			<ComponentIndustrial>5</ComponentIndustrial>
+			<Plasteel>90</Plasteel>
+			<Steel>115</Steel>
+		</costList>
+		<recipeMaker>
+			<researchPrerequisite>MUAE_STierUpgrades</researchPrerequisite>
+			<recipeUsers Inherit="False">
+				<li>MU_AdvancedUpgradesAssembler</li>
+			</recipeUsers>
+			<skillRequirements>
+				<Crafting>10</Crafting>
+			</skillRequirements>
+		</recipeMaker>
+		<techLevel>Ultra</techLevel>
+		<thingSetMakerTags Inherit="False">
+			<li>MU_SuperUpgrades</li>
+		</thingSetMakerTags>
+		<tradeTags Inherit="False">
+			<li>MU_Upgrade</li>
+			<li>MU_SuperUpgrade</li>
+		</tradeTags>
+	</ThingDef>
+	<MU.MechUpgradeDef ParentName="MU_LargeShieldBase">
+		<defName>MU_Shield_Large_S</defName>
+		<label>large shield tier S</label>
+		<description>A projectile-repulsion device which can be installed into a mechanoid. It will attempt to stop incoming projectiles or shrapnel, but does nothing against melee attacks. It shuts down instantly if hit by EMP.</description>
+		<uiIconPath>UI/MechanoidUpgrades/Shields/MU_Shield_Large_S</uiIconPath>
+		<linkedThingDef>MU_Shield_Large_S</linkedThingDef>
+		<comps>
+			<li Class="MU.UpgradeCompProperties_Shield">
+				<energyLossPerDamage>0.033</energyLossPerDamage>
+				<energyOnReset>2.4</energyOnReset>
+				<baseMaxEnergy>2.4</baseMaxEnergy>
+				<baseEnergyGain>0.23</baseEnergyGain>
+				<startingTicksToReset>2000</startingTicksToReset>
+				<minDrawSize>2.9</minDrawSize>
+				<maxDrawSize>3.2</maxDrawSize>
+			</li>
+		</comps>
+		<commonality>0.05</commonality>
+	</MU.MechUpgradeDef>
+	<ThingDef ParentName="MU_SmallMechArmorItemBase">
+		<defName>MU_MechArmor_Small_S</defName>
+		<label>small mech armor tier S</label>
+		<description>Universal armor for a small mechanoid. Gives a very large increase in protection against penetrating and crushing damage.\n\nStandard armor technology allows to reduce even non-reflected damage.</description>
+		<comps>
+			<li Class="MU.CompProperties_MechUpgrade">
+				<upgradeDef>MU_MechArmor_Small_S</upgradeDef>
+			</li>
+		</comps>
+		<statBases>
+			<WorkToMake>20000</WorkToMake>
+		</statBases>
+		<uiIconPath>UI/MechanoidUpgrades/Armor/MU_SmallMechArmor_S</uiIconPath>
+		<costList Inherit="False">
+			<NanostructuringChip>1</NanostructuringChip>
+			<Plasteel>20</Plasteel>
+			<Uranium>15</Uranium>
+			<ComponentSpacer>2</ComponentSpacer>
+		</costList>
+		<recipeMaker>
+			<researchPrerequisite>MUAE_STierUpgrades</researchPrerequisite>
+			<recipeUsers Inherit="False">
+				<li>MU_AdvancedUpgradesAssembler</li>
+			</recipeUsers>
+			<skillRequirements>
+				<Crafting>10</Crafting>
+			</skillRequirements>
+		</recipeMaker>
+		<techLevel>Ultra</techLevel>
+		<thingSetMakerTags Inherit="False">
+			<li>MU_SuperUpgrades</li>
+		</thingSetMakerTags>
+		<tradeTags Inherit="False">
+			<li>MU_Upgrade</li>
+			<li>MU_SuperUpgrade</li>
+		</tradeTags>
+	</ThingDef>
+	<MU.MechUpgradeDef ParentName="MU_SmallMechArmorBase">
+		<defName>MU_MechArmor_Small_S</defName>
+		<label>small mech armor tier S</label>
+		<uiIconPath>UI/MechanoidUpgrades/Armor/MU_SmallMechArmor_S</uiIconPath>
+		<description>Universal armor for a small mechanoid. Gives a very large increase in protection against penetrating and crushing damage.\n\nStandard armor technology allows to reduce even non-reflected damage.</description>
+		<statOffsets>
+			<ArmorRating_Sharp>0.75</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.6</ArmorRating_Blunt>
+			<MoveSpeed>-0.15</MoveSpeed>
+		</statOffsets>
+		<statFactors>
+			<IncomingDamageFactor>0.68</IncomingDamageFactor>
+		</statFactors>
+		<linkedThingDef>MU_MechArmor_Small_S</linkedThingDef>
+		<commonality>0.05</commonality>
+	</MU.MechUpgradeDef>
+	<ThingDef ParentName="MU_MediumMechArmorItemBase">
+		<defName>MU_MechArmor_Medium_S</defName>
+		<label>medium mech armor tier S</label>
+		<description>Universal armor for a medium mechanoid. Gives a very large increase in protection against penetrating and crushing damage.\n\nStandard armor technology allows to reduce even non-reflected damage.</description>
+		<comps>
+			<li Class="MU.CompProperties_MechUpgrade">
+				<upgradeDef>MU_MechArmor_Medium_S</upgradeDef>
+			</li>
+		</comps>
+		<statBases>
+			<WorkToMake>32000</WorkToMake>
+		</statBases>
+		<uiIconPath>UI/MechanoidUpgrades/Armor/MU_MediumMechArmor_S</uiIconPath>
+		<costList Inherit="False">
+			<NanostructuringChip>1</NanostructuringChip>
+			<Plasteel>40</Plasteel>
+			<Uranium>20</Uranium>
+			<ComponentSpacer>2</ComponentSpacer>
+		</costList>
+		<recipeMaker>
+			<researchPrerequisite>MUAE_STierUpgrades</researchPrerequisite>
+			<recipeUsers Inherit="False">
+				<li>MU_AdvancedUpgradesAssembler</li>
+			</recipeUsers>
+			<skillRequirements>
+				<Crafting>10</Crafting>
+			</skillRequirements>
+		</recipeMaker>
+		<techLevel>Ultra</techLevel>
+		<thingSetMakerTags Inherit="False">
+			<li>MU_SuperUpgrades</li>
+		</thingSetMakerTags>
+		<tradeTags Inherit="False">
+			<li>MU_Upgrade</li>
+			<li>MU_SuperUpgrade</li>
+		</tradeTags>
+	</ThingDef>
+	<MU.MechUpgradeDef ParentName="MU_MediumMechArmorBase">
+		<defName>MU_MechArmor_Medium_S</defName>
+		<label>medium mech armor tier S</label>
+		<uiIconPath>UI/MechanoidUpgrades/Armor/MU_MediumMechArmor_S</uiIconPath>
+		<description>Universal armor for a medium mechanoid. Gives a very large increase in protection against penetrating and crushing damage.\n\nStandard armor technology allows to reduce even non-reflected damage.</description>
+		<statOffsets>
+			<ArmorRating_Sharp>0.7</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.6</ArmorRating_Blunt>
+			<MoveSpeed>-0.15</MoveSpeed>
+		</statOffsets>
+		<statFactors>
+			<IncomingDamageFactor>0.68</IncomingDamageFactor>
+		</statFactors>
+		<linkedThingDef>MU_MechArmor_Medium_S</linkedThingDef>
+		<commonality>0.05</commonality>
+	</MU.MechUpgradeDef>
+	<ThingDef ParentName="MU_LargeMechArmorItemBase">
+		<defName>MU_MechArmor_Large_S</defName>
+		<label>large mech armor tier S</label>
+		<description>Universal armor for a large mechanoid. Gives a very large increase in protection against penetrating and crushing damage.\n\nStandard armor technology allows to reduce even non-reflected damage.</description>
+		<uiIconPath>UI/MechanoidUpgrades/Armor/MU_LargeMechArmor_S</uiIconPath>
+		<comps>
+			<li Class="MU.CompProperties_MechUpgrade">
+				<upgradeDef>MU_MechArmor_Large_S</upgradeDef>
+			</li>
+		</comps>
+		<statBases>
+			<WorkToMake>42000</WorkToMake>
+		</statBases>
+		<costList Inherit="False">
+			<NanostructuringChip>1</NanostructuringChip>
+			<Steel>90</Steel>
+			<Plasteel>85</Plasteel>
+			<Uranium>40</Uranium>
+			<ComponentSpacer>4</ComponentSpacer>
+			<ComponentIndustrial>2</ComponentIndustrial>
+		</costList>
+		<recipeMaker>
+			<researchPrerequisite>MUAE_STierUpgrades</researchPrerequisite>
+			<recipeUsers Inherit="False">
+				<li>MU_AdvancedUpgradesAssembler</li>
+			</recipeUsers>
+			<skillRequirements>
+				<Crafting>10</Crafting>
+			</skillRequirements>
+		</recipeMaker>
+		<techLevel>Ultra</techLevel>
+		<thingSetMakerTags Inherit="False">
+			<li>MU_SuperUpgrades</li>
+		</thingSetMakerTags>
+		<tradeTags Inherit="False">
+			<li>MU_Upgrade</li>
+			<li>MU_SuperUpgrade</li>
+		</tradeTags>
+	</ThingDef>
+	<MU.MechUpgradeDef ParentName="MU_LargeMechArmorBase">
+		<defName>MU_MechArmor_Large_S</defName>
+		<label>large mech armor tier S</label>
+		<uiIconPath>UI/MechanoidUpgrades/Armor/MU_LargeMechArmor_S</uiIconPath>
+		<description>Universal armor for a large mechanoid. Gives a very large increase in protection against penetrating and crushing damage.\n\nStandard armor technology allows to reduce even non-reflected damage.</description>
+		<statOffsets>
+			<ArmorRating_Sharp>0.5</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.8</ArmorRating_Blunt>
+			<MoveSpeed>-0.15</MoveSpeed>
+		</statOffsets>
+		<statFactors>
+			<IncomingDamageFactor>0.68</IncomingDamageFactor>
+		</statFactors>
+		<linkedThingDef>MU_MechArmor_Large_S</linkedThingDef>
+		<commonality>0.05</commonality>
+	</MU.MechUpgradeDef>
+	<ThingDef ParentName="MU_UltraLargeMechArmorItemBase">
+		<defName>MU_MechArmor_UltraLarge_S</defName>
+		<label>ultra large mech armor tier S</label>
+		<description>Universal armor for an ultra large mechanoid. Gives a very large increase in protection against penetrating and crushing damage.\n\nStandard armor technology allows to reduce even non-reflected damage.</description>
+		<comps>
+			<li Class="MU.CompProperties_MechUpgrade">
+				<upgradeDef>MU_MechArmor_UltraLarge_S</upgradeDef>
+			</li>
+		</comps>
+		<statBases>
+			<WorkToMake>60000</WorkToMake>
+		</statBases>
+		<uiIconPath>UI/MechanoidUpgrades/Armor/MU_UltraLargeMechArmor_S</uiIconPath>
+		<costList Inherit="False">
+			<NanostructuringChip>1</NanostructuringChip>
+			<Plasteel>125</Plasteel>
+			<Uranium>65</Uranium>
+			<Steel>80</Steel>
+			<ComponentIndustrial>4</ComponentIndustrial>
+			<ComponentSpacer>4</ComponentSpacer>
+		</costList>
+		<recipeMaker>
+			<researchPrerequisite>MUAE_STierUpgrades</researchPrerequisite>
+			<recipeUsers Inherit="False">
+				<li>MU_AdvancedUpgradesAssembler</li>
+			</recipeUsers>
+			<skillRequirements>
+				<Crafting>10</Crafting>
+			</skillRequirements>
+		</recipeMaker>
+		<techLevel>Ultra</techLevel>
+		<thingSetMakerTags Inherit="False">
+			<li>MU_SuperUpgrades</li>
+		</thingSetMakerTags>
+		<tradeTags Inherit="False">
+			<li>MU_Upgrade</li>
+			<li>MU_SuperUpgrade</li>
+		</tradeTags>
+	</ThingDef>
+	<MU.MechUpgradeDef ParentName="MU_UltraLargeMechArmorBase">
+		<defName>MU_MechArmor_UltraLarge_S</defName>
+		<label>ultra large mech armor tier S</label>
+		<uiIconPath>UI/MechanoidUpgrades/Armor/MU_UltraLargeMechArmor_S</uiIconPath>
+		<description>Universal armor for an ultra large mechanoid. Gives a very large increase in protection against penetrating and crushing damage.\n\nStandard armor technology allows to reduce even non-reflected damage.</description>
+		<statOffsets>
+			<ArmorRating_Sharp>0.55</ArmorRating_Sharp>
+			<ArmorRating_Blunt>0.75</ArmorRating_Blunt>
+			<MoveSpeed>-0.15</MoveSpeed>
+		</statOffsets>
+		<statFactors>
+			<IncomingDamageFactor>0.68</IncomingDamageFactor>
+		</statFactors>
+		<linkedThingDef>MU_MechArmor_UltraLarge_S</linkedThingDef>
+		<commonality>0.05</commonality>
+	</MU.MechUpgradeDef>
+</Defs>

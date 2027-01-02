@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<MUAE_Fragments>Archotech fragments</MUAE_Fragments>
+	<MUAE_UpTo>up to {0}</MUAE_UpTo>
+	<MUAE_FragmentsDesc>How many archotech fragments can be salvaged from this mechanoid at an archotech bench. From Crafting 10, the first one is certain. The rest depend on Crafting and mechanoid shredding efficiency, and are harder to get from more advanced mechanoids.</MUAE_FragmentsDesc>
+</LanguageData>

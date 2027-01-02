@@ -1,13 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
-	<name>Mechanoid Upgrades - Archotech Extended</name>
+	<name>Mechanoid Upgrades - From Scrap to Archotech</name>
 	<author>tm4</author>
-	<packageId>tm4.MechanoidUpgradesArchotechExtended</packageId>
-	<description>When More Archotech Garbage is active, the archotech crafting recipes from Mechanoid Upgrades - Extended need archotech fragments and no more than half as many mechanoid chips.\n\nThe more standard upgrades need a powerfocus chip and the stronger ones a nano structuring chip. Boss chips from other mods replace some of these when present, so the costs are spread over more bosses: Alpha Mechs, Reinforced Mechanoid2 Extended, Apex Mechanoids, Simple Additions: Starfire Boss, Faction - Orbiters and Mechanoid Mechanitor.\n\nWithout More Archotech Garbage, this mod changes nothing.</description>
+	<packageId>tm4.MechanoidUpgradesFromScrapToArchotech</packageId>
+	<description>When More Archotech Garbage is active, the archotech crafting recipes from Mechanoid Upgrades - Archotech and Mechanoid Upgrades - Extended need a few archotech fragments, boss chips that fit what the upgrade does, and matching materials.\n\nChips come from Biotech, and from these mods when present: Apex Mechanoids, Reinforced Mechanoid2 Extended, Alpha Mechs, Simple Additions: Starfire Boss, Faction - Orbiters and Mechanoid Mechanitor. Stronger upgrades need two chips.\n\nSome recipes also use materials from these mods when present: Expanded Materials - Metals, Vanilla Psycasts Expanded, Epochs - Pyrinth, Alpha Animals, GravTech, Cables and Plumbing - Spliced &amp; Wyed, and Vanilla Gravship Expanded.\n\nThese upgrades also take work time and crafting skill, close to what More Archotech Garbage asks for its own items.\n\nSalvaging a mechanoid gives more archotech fragments the more advanced it is: none from basic mechs, up to 1 from standard, 2 from high, 3 from ultra and up to 5 beyond that. From Crafting 10, one fragment is certain from standard mechs upward. Crafting skill and mechanoid shredding efficiency decide the rest. The Disassembler expertise from Vanilla Skills Expanded counts too. Info cards of mechs show their number.\n\nIt also adds 24 S tier chips, modules, shields and armor, a small step between tier A and archotech. They have their own research, need no fragments, and can also be made from tier A upgrades in the upgrades fabricator.\n\nWithout More Archotech Garbage, only the S tier upgrades are added.</description>
 	<supportedVersions>
 		<li>1.7</li>
 	</supportedVersions>
 	<modDependencies>
+		<li>
+			<packageId>brrainz.harmony</packageId>
+			<displayName>Harmony</displayName>
+			<steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+		</li>
 		<li>
 			<packageId>GoGaTio.MechanoidUpgrades.Archotech</packageId>
 			<displayName>Mechanoid Upgrades - Archotech</displayName>
@@ -20,6 +25,7 @@
 		</li>
 	</modDependencies>
 	<loadAfter>
+		<li>brrainz.harmony</li>
 		<li>GoGaTio.MechanoidUpgrades</li>
 		<li>GoGaTio.MechanoidUpgrades.Archotech</li>
 		<li>Lanking.MechanoidUpgradesExtended</li>

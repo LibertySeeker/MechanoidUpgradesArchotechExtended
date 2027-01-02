@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+
+	<!-- Simple mechs can be salvaged earlier. A low skill rarely finds anything in the better ones. -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/RecipeDef[defName="SalvageCorpseMechanoidArchotech"]/skillRequirements</xpath>
+		<value>
+			<skillRequirements>
+				<Crafting>8</Crafting>
+			</skillRequirements>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/RecipeDef[defName="SalvageCorpseMechanoidArchotech"]/description</xpath>
+		<value>
+			<description>Disassemble a dead mechanoid for its basic components and archotech fragments. Basic mechanoids hold no fragments, standard ones up to 1, high ones up to 2, ultra ones up to 3, and the most advanced up to 5. From Crafting 10, one fragment is certain from standard mechanoids upward. Crafting skill and mechanoid shredding efficiency decide the rest, and advanced mechanoids are harder to take apart without losses.</description>
+		</value>
+	</Operation>
+
+</Patch>

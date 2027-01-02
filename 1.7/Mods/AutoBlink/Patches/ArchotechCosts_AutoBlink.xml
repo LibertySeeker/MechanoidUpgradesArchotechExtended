@@ -1,41 +1,123 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Patch>
 
-	<!-- Auto blink module: fragments -->
-	<Operation Class="PatchOperationRemove">
-		<xpath>/Defs/ThingDef[defName="MU_ArchoModule_AutoBlink"]/costList/*[self::PowerfocusChip or self::NanostructuringChip]</xpath>
-	</Operation>
-	<Operation Class="PatchOperationAdd">
-		<xpath>/Defs/ThingDef[defName="MU_ArchoModule_AutoBlink"]/costList</xpath>
-		<value>
-			<ArchotechScrap>20</ArchotechScrap>
-		</value>
-	</Operation>
-
-	<!-- Auto blink module: quantum matrix (Alpha Mechs), otherwise psyflux projection (Apex Mechanoids), otherwise nano structuring -->
+	<!-- Auto blink module (needs the AutoBlink mod). Chips: 2 psyflux (or nano structuring + powerfocus) -->
 	<Operation Class="PatchOperationConditional">
-		<xpath>/Defs/ThingDef[defName="AM_QuantumMatrixChip"]</xpath>
+		<xpath>/Defs/ThingDef[defName="MU_ArchoModule_AutoBlink"]/costList</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoModule_AutoBlink"]/costList</xpath>
+			<value>
+				<costList Inherit="False">
+					<Uranium>20</Uranium>
+					<Plasteel>120</Plasteel>
+					<Silver>60</Silver>
+					<Gold>25</Gold>
+					<ComponentSpacer>20</ComponentSpacer>
+					<ArchotechScrap>5</ArchotechScrap>
+				</costList>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoModule_AutoBlink"]</xpath>
+			<value>
+				<costList Inherit="False">
+					<Uranium>20</Uranium>
+					<Plasteel>120</Plasteel>
+					<Silver>60</Silver>
+					<Gold>25</Gold>
+					<ComponentSpacer>20</ComponentSpacer>
+					<ArchotechScrap>5</ArchotechScrap>
+				</costList>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="APM_PsyfluxChip"]</xpath>
 		<match Class="PatchOperationAdd">
 			<xpath>/Defs/ThingDef[defName="MU_ArchoModule_AutoBlink"]/costList</xpath>
 			<value>
-				<AM_QuantumMatrixChip>1</AM_QuantumMatrixChip>
+				<APM_PsyfluxChip>2</APM_PsyfluxChip>
 			</value>
 		</match>
-		<nomatch Class="PatchOperationConditional">
-			<xpath>/Defs/ThingDef[defName="APM_PsyfluxChip"]</xpath>
-			<match Class="PatchOperationAdd">
-				<xpath>/Defs/ThingDef[defName="MU_ArchoModule_AutoBlink"]/costList</xpath>
-				<value>
-					<APM_PsyfluxChip>1</APM_PsyfluxChip>
-				</value>
-			</match>
-			<nomatch Class="PatchOperationAdd">
-				<xpath>/Defs/ThingDef[defName="MU_ArchoModule_AutoBlink"]/costList</xpath>
-				<value>
-					<NanostructuringChip>1</NanostructuringChip>
-				</value>
-			</nomatch>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoModule_AutoBlink"]/costList</xpath>
+			<value>
+				<NanostructuringChip>1</NanostructuringChip>
+				<PowerfocusChip>1</PowerfocusChip>
+			</value>
 		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_ArchoModule_AutoBlink"]/statBases</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoModule_AutoBlink"]/statBases</xpath>
+			<value>
+				<WorkToMake>100000</WorkToMake>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoModule_AutoBlink"]</xpath>
+			<value>
+				<statBases>
+					<WorkToMake>100000</WorkToMake>
+				</statBases>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_ArchoModule_AutoBlink"]/recipeMaker</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoModule_AutoBlink"]/recipeMaker</xpath>
+			<value>
+				<skillRequirements>
+					<Crafting>20</Crafting>
+				</skillRequirements>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoModule_AutoBlink"]</xpath>
+			<value>
+				<recipeMaker>
+					<workSpeedStat>MU_UpgradeCreatingSpeed</workSpeedStat>
+					<workSkill>Crafting</workSkill>
+					<unfinishedThingDef>MU_UnfinishedUpgrade_Module</unfinishedThingDef>
+					<soundWorking>SubcoreEncoder_Working</soundWorking>
+					<skillRequirements>
+						<Crafting>20</Crafting>
+					</skillRequirements>
+				</recipeMaker>
+			</value>
+		</nomatch>
+	</Operation>
+
+	<!-- Eltex (Vanilla Psycasts Expanded) -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="VPE_Eltex"]</xpath>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationAdd">
+					<xpath>/Defs/ThingDef[defName="MU_ArchoModule_AutoBlink"]/costList</xpath>
+					<value>
+						<VPE_Eltex>3</VPE_Eltex>
+					</value>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+
+	<!-- Gravitonium (GravTech) -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="Gravitonium"]</xpath>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationAdd">
+					<xpath>/Defs/ThingDef[defName="MU_ArchoModule_AutoBlink"]/costList</xpath>
+					<value>
+						<Gravitonium>10</Gravitonium>
+					</value>
+				</li>
+			</operations>
+		</match>
 	</Operation>
 
 </Patch>

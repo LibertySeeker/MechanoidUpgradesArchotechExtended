@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+
+	<!-- Mechanoid Upgrades already has an S tier filter and an A to S fabricator base, but only loads them with another mod. -->
+	<Operation Class="PatchOperationAttributeRemove">
+		<xpath>/Defs/SpecialThingFilterDef[defName="MU_AllowSTier"]</xpath>
+		<attribute>MayRequire</attribute>
+	</Operation>
+	<Operation Class="PatchOperationAttributeRemove">
+		<xpath>/Defs/MU.ImproveRecipeDef[@Name="MU_ImproveUpgradeABase"]</xpath>
+		<attribute>MayRequire</attribute>
+	</Operation>
+	<Operation Class="PatchOperationAttributeRemove">
+		<xpath>/Defs/MU.ImproveRecipeDef[@Name="MU_ImproveUpgradeBBase" or @Name="MU_ImproveUpgradeCBase"]//li[text()="MU_AllowSTier"]</xpath>
+		<attribute>MayRequire</attribute>
+	</Operation>
+
+</Patch>

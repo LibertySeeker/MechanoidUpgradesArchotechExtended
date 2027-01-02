@@ -1,438 +1,1796 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Patch>
 
-	<!-- Fragments. The chips are removed here and added back per item below, because inherited costs cannot be removed from a child -->
-	<Operation Class="PatchOperationRemove">
-		<xpath>/Defs/ThingDef[@Name="MU_ArchoMechUpgradeItem"]/costList/*[self::PowerfocusChip or self::NanostructuringChip]</xpath>
-	</Operation>
-	<Operation Class="PatchOperationAdd">
-		<xpath>/Defs/ThingDef[@Name="MU_ArchoMechUpgradeItem"]/costList</xpath>
-		<value>
-			<ArchotechScrap>15</ArchotechScrap>
-		</value>
-	</Operation>
-	<Operation Class="PatchOperationRemove">
-		<xpath>/Defs/ThingDef[@Name="MU_ArchoChipItemBase"]/costList/*[self::PowerfocusChip or self::NanostructuringChip]</xpath>
-	</Operation>
-	<Operation Class="PatchOperationAdd">
-		<xpath>/Defs/ThingDef[@Name="MU_ArchoChipItemBase"]/costList</xpath>
-		<value>
-			<ArchotechScrap>10</ArchotechScrap>
-		</value>
-	</Operation>
-	<Operation Class="PatchOperationAdd">
-		<xpath>/Defs/ThingDef[@Name="MU_ArchoModuleItemBase"]</xpath>
-		<value>
-			<costList>
-				<ArchotechScrap>12</ArchotechScrap>
-			</costList>
-		</value>
-	</Operation>
-	<Operation Class="PatchOperationRemove">
-		<xpath>/Defs/ThingDef[defName="MU_CargoCell_Archotech"]/costList/*[self::PowerfocusChip or self::NanostructuringChip]</xpath>
-	</Operation>
-	<Operation Class="PatchOperationAdd">
-		<xpath>/Defs/ThingDef[defName="MU_CargoCell_Archotech"]/costList</xpath>
-		<value>
-			<ArchotechScrap>10</ArchotechScrap>
-		</value>
-	</Operation>
-	<Operation Class="PatchOperationRemove">
-		<xpath>/Defs/ThingDef[defName="MU_ArchoModule_AutoRepair"]/costList/*[self::PowerfocusChip or self::NanostructuringChip]</xpath>
-	</Operation>
-	<Operation Class="PatchOperationAdd">
-		<xpath>/Defs/ThingDef[defName="MU_ArchoModule_AutoRepair"]/costList</xpath>
-		<value>
-			<ArchotechScrap>15</ArchotechScrap>
-		</value>
-	</Operation>
-
-	<!-- Melee archochip: giganticforce (Reinforced Mechanoid2 Extended), otherwise powerfocus -->
+	<!-- Melee archochip. Chips: extrasensory (or powerfocus) -->
 	<Operation Class="PatchOperationConditional">
-		<xpath>/Defs/ThingDef[defName="RP_GiganticforceChip"]</xpath>
-		<match Class="PatchOperationAdd">
-			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Melee"]</xpath>
+		<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Melee"]/costList</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Melee"]/costList</xpath>
 			<value>
-				<costList>
-					<RP_GiganticforceChip>1</RP_GiganticforceChip>
+				<costList Inherit="False">
+					<Uranium>10</Uranium>
+					<Plasteel>20</Plasteel>
+					<Silver>40</Silver>
+					<Gold>10</Gold>
+					<ArchotechScrap>2</ArchotechScrap>
 				</costList>
 			</value>
 		</match>
 		<nomatch Class="PatchOperationAdd">
 			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Melee"]</xpath>
 			<value>
-				<costList>
-					<PowerfocusChip>1</PowerfocusChip>
+				<costList Inherit="False">
+					<Uranium>10</Uranium>
+					<Plasteel>20</Plasteel>
+					<Silver>40</Silver>
+					<Gold>10</Gold>
+					<ArchotechScrap>2</ArchotechScrap>
 				</costList>
 			</value>
 		</nomatch>
 	</Operation>
-
-	<!-- Ranged archochip: ocular harmonizer (Apex Mechanoids), otherwise powerfocus -->
-	<Operation Class="PatchOperationConditional">
-		<xpath>/Defs/ThingDef[defName="APM_OcularChip"]</xpath>
-		<match Class="PatchOperationAdd">
-			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Ranged"]</xpath>
-			<value>
-				<costList>
-					<APM_OcularChip>1</APM_OcularChip>
-				</costList>
-			</value>
-		</match>
-		<nomatch Class="PatchOperationAdd">
-			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Ranged"]</xpath>
-			<value>
-				<costList>
-					<PowerfocusChip>1</PowerfocusChip>
-				</costList>
-			</value>
-		</nomatch>
-	</Operation>
-
-	<!-- Speed archochip: psyflux projection (Apex Mechanoids), otherwise powerfocus -->
-	<Operation Class="PatchOperationConditional">
-		<xpath>/Defs/ThingDef[defName="APM_PsyfluxChip"]</xpath>
-		<match Class="PatchOperationAdd">
-			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Speed"]</xpath>
-			<value>
-				<costList>
-					<APM_PsyfluxChip>1</APM_PsyfluxChip>
-				</costList>
-			</value>
-		</match>
-		<nomatch Class="PatchOperationAdd">
-			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Speed"]</xpath>
-			<value>
-				<costList>
-					<PowerfocusChip>1</PowerfocusChip>
-				</costList>
-			</value>
-		</nomatch>
-	</Operation>
-
-	<!-- Command archochip: psionic coordination (Apex Mechanoids), otherwise powerfocus -->
-	<Operation Class="PatchOperationConditional">
-		<xpath>/Defs/ThingDef[defName="APM_PsionicChip"]</xpath>
-		<match Class="PatchOperationAdd">
-			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Control"]</xpath>
-			<value>
-				<costList>
-					<APM_PsionicChip>1</APM_PsionicChip>
-				</costList>
-			</value>
-		</match>
-		<nomatch Class="PatchOperationAdd">
-			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Control"]</xpath>
-			<value>
-				<costList>
-					<PowerfocusChip>1</PowerfocusChip>
-				</costList>
-			</value>
-		</nomatch>
-	</Operation>
-
-	<!-- Perplexed melee chip and perplexed durability module: powerfocus -->
-	<Operation Class="PatchOperationAdd">
-		<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Melee" or defName="MU_PerplexModule_Robust"]</xpath>
-		<value>
-			<costList>
-				<PowerfocusChip>1</PowerfocusChip>
-			</costList>
-		</value>
-	</Operation>
-
-	<!-- Perplexed ranged chip and perplexed ranged module: starfire (Simple Additions: Starfire Boss), otherwise powerfocus -->
-	<Operation Class="PatchOperationConditional">
-		<xpath>/Defs/ThingDef[defName="SA_StarfireChip"]</xpath>
-		<match Class="PatchOperationAdd">
-			<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Ranged" or defName="MU_PerplexModule_Ranged"]</xpath>
-			<value>
-				<costList>
-					<SA_StarfireChip>1</SA_StarfireChip>
-				</costList>
-			</value>
-		</match>
-		<nomatch Class="PatchOperationAdd">
-			<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Ranged" or defName="MU_PerplexModule_Ranged"]</xpath>
-			<value>
-				<costList>
-					<PowerfocusChip>1</PowerfocusChip>
-				</costList>
-			</value>
-		</nomatch>
-	</Operation>
-
-	<!-- Perplexed speed chip: tychfor datachip (Faction - Orbiters), otherwise powerfocus -->
-	<Operation Class="PatchOperationConditional">
-		<xpath>/Defs/ThingDef[defName="TychforMechPrint"]</xpath>
-		<match Class="PatchOperationAdd">
-			<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Speed"]</xpath>
-			<value>
-				<costList>
-					<TychforMechPrint>1</TychforMechPrint>
-				</costList>
-			</value>
-		</match>
-		<nomatch Class="PatchOperationAdd">
-			<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Speed"]</xpath>
-			<value>
-				<costList>
-					<PowerfocusChip>1</PowerfocusChip>
-				</costList>
-			</value>
-		</nomatch>
-	</Operation>
-
-	<!-- Perplexed command chip: tychfor castechip (Faction - Orbiters), otherwise powerfocus -->
-	<Operation Class="PatchOperationConditional">
-		<xpath>/Defs/ThingDef[defName="TychforCasteChip"]</xpath>
-		<match Class="PatchOperationAdd">
-			<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Control"]</xpath>
-			<value>
-				<costList>
-					<TychforCasteChip>1</TychforCasteChip>
-				</costList>
-			</value>
-		</match>
-		<nomatch Class="PatchOperationAdd">
-			<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Control"]</xpath>
-			<value>
-				<costList>
-					<PowerfocusChip>1</PowerfocusChip>
-				</costList>
-			</value>
-		</nomatch>
-	</Operation>
-
-	<!-- Perplexed melee module: giganticforce (Reinforced Mechanoid2 Extended), otherwise powerfocus -->
-	<Operation Class="PatchOperationConditional">
-		<xpath>/Defs/ThingDef[defName="RP_GiganticforceChip"]</xpath>
-		<match Class="PatchOperationAdd">
-			<xpath>/Defs/ThingDef[defName="MU_PerplexModule_Melee"]</xpath>
-			<value>
-				<costList>
-					<RP_GiganticforceChip>1</RP_GiganticforceChip>
-				</costList>
-			</value>
-		</match>
-		<nomatch Class="PatchOperationAdd">
-			<xpath>/Defs/ThingDef[defName="MU_PerplexModule_Melee"]</xpath>
-			<value>
-				<costList>
-					<PowerfocusChip>1</PowerfocusChip>
-				</costList>
-			</value>
-		</nomatch>
-	</Operation>
-
-	<!-- Perplex turret: ocular harmonizer (Apex Mechanoids), otherwise powerfocus -->
-	<Operation Class="PatchOperationConditional">
-		<xpath>/Defs/ThingDef[defName="APM_OcularChip"]</xpath>
-		<match Class="PatchOperationAdd">
-			<xpath>/Defs/ThingDef[defName="MU_PerplexTurret"]</xpath>
-			<value>
-				<costList>
-					<APM_OcularChip>1</APM_OcularChip>
-				</costList>
-			</value>
-		</match>
-		<nomatch Class="PatchOperationAdd">
-			<xpath>/Defs/ThingDef[defName="MU_PerplexTurret"]</xpath>
-			<value>
-				<costList>
-					<PowerfocusChip>1</PowerfocusChip>
-				</costList>
-			</value>
-		</nomatch>
-	</Operation>
-
-	<!-- Comprehensive work chip: quantum computing (Mechanoid Mechanitor), otherwise nano structuring -->
-	<Operation Class="PatchOperationConditional">
-		<xpath>/Defs/ThingDef[defName="MAP_QuantumComputingChip"]</xpath>
-		<match Class="PatchOperationAdd">
-			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_ComprehensiveWork"]</xpath>
-			<value>
-				<costList>
-					<MAP_QuantumComputingChip>1</MAP_QuantumComputingChip>
-				</costList>
-			</value>
-		</match>
-		<nomatch Class="PatchOperationAdd">
-			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_ComprehensiveWork"]</xpath>
-			<value>
-				<costList>
-					<NanostructuringChip>1</NanostructuringChip>
-				</costList>
-			</value>
-		</nomatch>
-	</Operation>
-
-	<!-- Melee archomodule: nano structuring -->
-	<Operation Class="PatchOperationAdd">
-		<xpath>/Defs/ThingDef[defName="MU_ArchoModule_Melee"]</xpath>
-		<value>
-			<costList>
-				<NanostructuringChip>1</NanostructuringChip>
-			</costList>
-		</value>
-	</Operation>
-
-	<!-- Ranged archomodule: hyper-linkage (Alpha Mechs), otherwise nano structuring -->
-	<Operation Class="PatchOperationConditional">
-		<xpath>/Defs/ThingDef[defName="AM_HyperLinkageChip"]</xpath>
-		<match Class="PatchOperationAdd">
-			<xpath>/Defs/ThingDef[defName="MU_ArchoModule_Ranged"]</xpath>
-			<value>
-				<costList>
-					<AM_HyperLinkageChip>1</AM_HyperLinkageChip>
-				</costList>
-			</value>
-		</match>
-		<nomatch Class="PatchOperationAdd">
-			<xpath>/Defs/ThingDef[defName="MU_ArchoModule_Ranged"]</xpath>
-			<value>
-				<costList>
-					<NanostructuringChip>1</NanostructuringChip>
-				</costList>
-			</value>
-		</nomatch>
-	</Operation>
-
-	<!-- Durability archomodule and archotech shield module: crystallization (Reinforced Mechanoid2 Extended), otherwise hyper-linkage (Alpha Mechs), otherwise nano structuring -->
-	<Operation Class="PatchOperationConditional">
-		<xpath>/Defs/ThingDef[defName="RP_CrystallizationChip"]</xpath>
-		<match Class="PatchOperationAdd">
-			<xpath>/Defs/ThingDef[defName="MU_ArchoModule_Robust" or defName="MU_Module_Shield_Archo"]</xpath>
-			<value>
-				<costList>
-					<RP_CrystallizationChip>1</RP_CrystallizationChip>
-				</costList>
-			</value>
-		</match>
-		<nomatch Class="PatchOperationConditional">
-			<xpath>/Defs/ThingDef[defName="AM_HyperLinkageChip"]</xpath>
-			<match Class="PatchOperationAdd">
-				<xpath>/Defs/ThingDef[defName="MU_ArchoModule_Robust" or defName="MU_Module_Shield_Archo"]</xpath>
-				<value>
-					<costList>
-						<AM_HyperLinkageChip>1</AM_HyperLinkageChip>
-					</costList>
-				</value>
-			</match>
-			<nomatch Class="PatchOperationAdd">
-				<xpath>/Defs/ThingDef[defName="MU_ArchoModule_Robust" or defName="MU_Module_Shield_Archo"]</xpath>
-				<value>
-					<costList>
-						<NanostructuringChip>1</NanostructuringChip>
-					</costList>
-				</value>
-			</nomatch>
-		</nomatch>
-	</Operation>
-
-	<!-- Psychic shock inducer: stellar processing (Alpha Mechs), otherwise nano structuring -->
-	<Operation Class="PatchOperationConditional">
-		<xpath>/Defs/ThingDef[defName="AM_StellarProcessingChip"]</xpath>
-		<match Class="PatchOperationAdd">
-			<xpath>/Defs/ThingDef[defName="MU_ArchoInducer_PsychicShock"]</xpath>
-			<value>
-				<costList>
-					<AM_StellarProcessingChip>1</AM_StellarProcessingChip>
-				</costList>
-			</value>
-		</match>
-		<nomatch Class="PatchOperationAdd">
-			<xpath>/Defs/ThingDef[defName="MU_ArchoInducer_PsychicShock"]</xpath>
-			<value>
-				<costList>
-					<NanostructuringChip>1</NanostructuringChip>
-				</costList>
-			</value>
-		</nomatch>
-	</Operation>
-
-	<!-- Psychic insanity inducer: extrasensory amplification (Apex Mechanoids), otherwise stellar processing (Alpha Mechs), otherwise nano structuring -->
 	<Operation Class="PatchOperationConditional">
 		<xpath>/Defs/ThingDef[defName="APM_ExtraChip"]</xpath>
 		<match Class="PatchOperationAdd">
-			<xpath>/Defs/ThingDef[defName="MU_ArchoInducer_PsychicInsanity"]</xpath>
+			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Melee"]/costList</xpath>
 			<value>
-				<costList>
-					<APM_ExtraChip>1</APM_ExtraChip>
-				</costList>
+				<APM_ExtraChip>1</APM_ExtraChip>
 			</value>
 		</match>
-		<nomatch Class="PatchOperationConditional">
-			<xpath>/Defs/ThingDef[defName="AM_StellarProcessingChip"]</xpath>
-			<match Class="PatchOperationAdd">
-				<xpath>/Defs/ThingDef[defName="MU_ArchoInducer_PsychicInsanity"]</xpath>
-				<value>
-					<costList>
-						<AM_StellarProcessingChip>1</AM_StellarProcessingChip>
-					</costList>
-				</value>
-			</match>
-			<nomatch Class="PatchOperationAdd">
-				<xpath>/Defs/ThingDef[defName="MU_ArchoInducer_PsychicInsanity"]</xpath>
-				<value>
-					<costList>
-						<NanostructuringChip>1</NanostructuringChip>
-					</costList>
-				</value>
-			</nomatch>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Melee"]/costList</xpath>
+			<value>
+				<PowerfocusChip>1</PowerfocusChip>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Melee"]/statBases</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Melee"]/statBases</xpath>
+			<value>
+				<WorkToMake>30000</WorkToMake>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Melee"]</xpath>
+			<value>
+				<statBases>
+					<WorkToMake>30000</WorkToMake>
+				</statBases>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Melee"]/recipeMaker</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Melee"]/recipeMaker</xpath>
+			<value>
+				<skillRequirements>
+					<Crafting>14</Crafting>
+				</skillRequirements>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Melee"]</xpath>
+			<value>
+				<recipeMaker>
+					<workSpeedStat>MU_UpgradeCreatingSpeed</workSpeedStat>
+					<workSkill>Crafting</workSkill>
+					<unfinishedThingDef>MU_UnfinishedUpgrade_Chip</unfinishedThingDef>
+					<soundWorking>SubcoreEncoder_Working</soundWorking>
+					<skillRequirements>
+						<Crafting>14</Crafting>
+					</skillRequirements>
+				</recipeMaker>
+			</value>
 		</nomatch>
 	</Operation>
 
-	<!-- Archoteleporter: stellar processing (Alpha Mechs), otherwise psyflux projection (Apex Mechanoids), otherwise nano structuring -->
+	<!-- Perplexed melee chip. Chips: psionic (or powerfocus) -->
 	<Operation Class="PatchOperationConditional">
-		<xpath>/Defs/ThingDef[defName="AM_StellarProcessingChip"]</xpath>
-		<match Class="PatchOperationAdd">
-			<xpath>/Defs/ThingDef[defName="MU_ArchoTeleporter"]</xpath>
+		<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Melee"]/costList</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Melee"]/costList</xpath>
 			<value>
-				<costList>
-					<AM_StellarProcessingChip>1</AM_StellarProcessingChip>
+				<costList Inherit="False">
+					<Uranium>10</Uranium>
+					<Plasteel>20</Plasteel>
+					<Silver>40</Silver>
+					<Gold>10</Gold>
+					<ArchotechScrap>2</ArchotechScrap>
 				</costList>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Melee"]</xpath>
+			<value>
+				<costList Inherit="False">
+					<Uranium>10</Uranium>
+					<Plasteel>20</Plasteel>
+					<Silver>40</Silver>
+					<Gold>10</Gold>
+					<ArchotechScrap>2</ArchotechScrap>
+				</costList>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="APM_PsionicChip"]</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Melee"]/costList</xpath>
+			<value>
+				<APM_PsionicChip>1</APM_PsionicChip>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Melee"]/costList</xpath>
+			<value>
+				<PowerfocusChip>1</PowerfocusChip>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Melee"]/statBases</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Melee"]/statBases</xpath>
+			<value>
+				<WorkToMake>30000</WorkToMake>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Melee"]</xpath>
+			<value>
+				<statBases>
+					<WorkToMake>30000</WorkToMake>
+				</statBases>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Melee"]/recipeMaker</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Melee"]/recipeMaker</xpath>
+			<value>
+				<skillRequirements>
+					<Crafting>14</Crafting>
+				</skillRequirements>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Melee"]</xpath>
+			<value>
+				<recipeMaker>
+					<workSpeedStat>MU_UpgradeCreatingSpeed</workSpeedStat>
+					<workSkill>Crafting</workSkill>
+					<unfinishedThingDef>MU_UnfinishedUpgrade_Chip</unfinishedThingDef>
+					<soundWorking>SubcoreEncoder_Working</soundWorking>
+					<skillRequirements>
+						<Crafting>14</Crafting>
+					</skillRequirements>
+				</recipeMaker>
+			</value>
+		</nomatch>
+	</Operation>
+
+	<!-- Ranged archochip. Chips: ocular harmonizer (or powerfocus) -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Ranged"]/costList</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Ranged"]/costList</xpath>
+			<value>
+				<costList Inherit="False">
+					<Uranium>10</Uranium>
+					<Plasteel>20</Plasteel>
+					<Silver>40</Silver>
+					<Gold>10</Gold>
+					<ArchotechScrap>2</ArchotechScrap>
+				</costList>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Ranged"]</xpath>
+			<value>
+				<costList Inherit="False">
+					<Uranium>10</Uranium>
+					<Plasteel>20</Plasteel>
+					<Silver>40</Silver>
+					<Gold>10</Gold>
+					<ArchotechScrap>2</ArchotechScrap>
+				</costList>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="APM_OcularChip"]</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Ranged"]/costList</xpath>
+			<value>
+				<APM_OcularChip>1</APM_OcularChip>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Ranged"]/costList</xpath>
+			<value>
+				<PowerfocusChip>1</PowerfocusChip>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Ranged"]/statBases</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Ranged"]/statBases</xpath>
+			<value>
+				<WorkToMake>30000</WorkToMake>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Ranged"]</xpath>
+			<value>
+				<statBases>
+					<WorkToMake>30000</WorkToMake>
+				</statBases>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Ranged"]/recipeMaker</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Ranged"]/recipeMaker</xpath>
+			<value>
+				<skillRequirements>
+					<Crafting>14</Crafting>
+				</skillRequirements>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Ranged"]</xpath>
+			<value>
+				<recipeMaker>
+					<workSpeedStat>MU_UpgradeCreatingSpeed</workSpeedStat>
+					<workSkill>Crafting</workSkill>
+					<unfinishedThingDef>MU_UnfinishedUpgrade_Chip</unfinishedThingDef>
+					<soundWorking>SubcoreEncoder_Working</soundWorking>
+					<skillRequirements>
+						<Crafting>14</Crafting>
+					</skillRequirements>
+				</recipeMaker>
+			</value>
+		</nomatch>
+	</Operation>
+
+	<!-- Perplexed ranged chip. Chips: giganticforce (or powerfocus) -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Ranged"]/costList</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Ranged"]/costList</xpath>
+			<value>
+				<costList Inherit="False">
+					<Uranium>10</Uranium>
+					<Plasteel>20</Plasteel>
+					<Silver>40</Silver>
+					<Gold>10</Gold>
+					<ArchotechScrap>2</ArchotechScrap>
+				</costList>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Ranged"]</xpath>
+			<value>
+				<costList Inherit="False">
+					<Uranium>10</Uranium>
+					<Plasteel>20</Plasteel>
+					<Silver>40</Silver>
+					<Gold>10</Gold>
+					<ArchotechScrap>2</ArchotechScrap>
+				</costList>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="RP_GiganticforceChip"]</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Ranged"]/costList</xpath>
+			<value>
+				<RP_GiganticforceChip>1</RP_GiganticforceChip>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Ranged"]/costList</xpath>
+			<value>
+				<PowerfocusChip>1</PowerfocusChip>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Ranged"]/statBases</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Ranged"]/statBases</xpath>
+			<value>
+				<WorkToMake>30000</WorkToMake>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Ranged"]</xpath>
+			<value>
+				<statBases>
+					<WorkToMake>30000</WorkToMake>
+				</statBases>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Ranged"]/recipeMaker</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Ranged"]/recipeMaker</xpath>
+			<value>
+				<skillRequirements>
+					<Crafting>14</Crafting>
+				</skillRequirements>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Ranged"]</xpath>
+			<value>
+				<recipeMaker>
+					<workSpeedStat>MU_UpgradeCreatingSpeed</workSpeedStat>
+					<workSkill>Crafting</workSkill>
+					<unfinishedThingDef>MU_UnfinishedUpgrade_Chip</unfinishedThingDef>
+					<soundWorking>SubcoreEncoder_Working</soundWorking>
+					<skillRequirements>
+						<Crafting>14</Crafting>
+					</skillRequirements>
+				</recipeMaker>
+			</value>
+		</nomatch>
+	</Operation>
+
+	<!-- Speed archochip. Chips: psyflux (or powerfocus) -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Speed"]/costList</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Speed"]/costList</xpath>
+			<value>
+				<costList Inherit="False">
+					<Uranium>10</Uranium>
+					<Plasteel>20</Plasteel>
+					<Silver>40</Silver>
+					<Gold>10</Gold>
+					<ArchotechScrap>2</ArchotechScrap>
+				</costList>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Speed"]</xpath>
+			<value>
+				<costList Inherit="False">
+					<Uranium>10</Uranium>
+					<Plasteel>20</Plasteel>
+					<Silver>40</Silver>
+					<Gold>10</Gold>
+					<ArchotechScrap>2</ArchotechScrap>
+				</costList>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="APM_PsyfluxChip"]</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Speed"]/costList</xpath>
+			<value>
+				<APM_PsyfluxChip>1</APM_PsyfluxChip>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Speed"]/costList</xpath>
+			<value>
+				<PowerfocusChip>1</PowerfocusChip>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Speed"]/statBases</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Speed"]/statBases</xpath>
+			<value>
+				<WorkToMake>30000</WorkToMake>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Speed"]</xpath>
+			<value>
+				<statBases>
+					<WorkToMake>30000</WorkToMake>
+				</statBases>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Speed"]/recipeMaker</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Speed"]/recipeMaker</xpath>
+			<value>
+				<skillRequirements>
+					<Crafting>14</Crafting>
+				</skillRequirements>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Speed"]</xpath>
+			<value>
+				<recipeMaker>
+					<workSpeedStat>MU_UpgradeCreatingSpeed</workSpeedStat>
+					<workSkill>Crafting</workSkill>
+					<unfinishedThingDef>MU_UnfinishedUpgrade_Chip</unfinishedThingDef>
+					<soundWorking>SubcoreEncoder_Working</soundWorking>
+					<skillRequirements>
+						<Crafting>14</Crafting>
+					</skillRequirements>
+				</recipeMaker>
+			</value>
+		</nomatch>
+	</Operation>
+
+	<!-- Perplexed speed chip. Chips: tychfor datachip (or psyflux, or powerfocus) -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Speed"]/costList</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Speed"]/costList</xpath>
+			<value>
+				<costList Inherit="False">
+					<Uranium>10</Uranium>
+					<Plasteel>20</Plasteel>
+					<Silver>40</Silver>
+					<Gold>10</Gold>
+					<ArchotechScrap>2</ArchotechScrap>
+				</costList>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Speed"]</xpath>
+			<value>
+				<costList Inherit="False">
+					<Uranium>10</Uranium>
+					<Plasteel>20</Plasteel>
+					<Silver>40</Silver>
+					<Gold>10</Gold>
+					<ArchotechScrap>2</ArchotechScrap>
+				</costList>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="TychforMechPrint"]</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Speed"]/costList</xpath>
+			<value>
+				<TychforMechPrint>1</TychforMechPrint>
 			</value>
 		</match>
 		<nomatch Class="PatchOperationConditional">
 			<xpath>/Defs/ThingDef[defName="APM_PsyfluxChip"]</xpath>
 			<match Class="PatchOperationAdd">
-				<xpath>/Defs/ThingDef[defName="MU_ArchoTeleporter"]</xpath>
+				<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Speed"]/costList</xpath>
 				<value>
-					<costList>
-						<APM_PsyfluxChip>1</APM_PsyfluxChip>
-					</costList>
+					<APM_PsyfluxChip>1</APM_PsyfluxChip>
 				</value>
 			</match>
 			<nomatch Class="PatchOperationAdd">
-				<xpath>/Defs/ThingDef[defName="MU_ArchoTeleporter"]</xpath>
+				<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Speed"]/costList</xpath>
 				<value>
-					<costList>
-						<NanostructuringChip>1</NanostructuringChip>
-					</costList>
+					<PowerfocusChip>1</PowerfocusChip>
 				</value>
 			</nomatch>
 		</nomatch>
 	</Operation>
-
-	<!-- Archotech cargo cell: circulation (Reinforced Mechanoid2 Extended), otherwise powerfocus -->
 	<Operation Class="PatchOperationConditional">
-		<xpath>/Defs/ThingDef[defName="RP_CirculationChip"]</xpath>
+		<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Speed"]/statBases</xpath>
 		<match Class="PatchOperationAdd">
-			<xpath>/Defs/ThingDef[defName="MU_CargoCell_Archotech"]/costList</xpath>
+			<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Speed"]/statBases</xpath>
 			<value>
-				<RP_CirculationChip>1</RP_CirculationChip>
+				<WorkToMake>30000</WorkToMake>
 			</value>
 		</match>
 		<nomatch Class="PatchOperationAdd">
-			<xpath>/Defs/ThingDef[defName="MU_CargoCell_Archotech"]/costList</xpath>
+			<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Speed"]</xpath>
+			<value>
+				<statBases>
+					<WorkToMake>30000</WorkToMake>
+				</statBases>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Speed"]/recipeMaker</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Speed"]/recipeMaker</xpath>
+			<value>
+				<skillRequirements>
+					<Crafting>14</Crafting>
+				</skillRequirements>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Speed"]</xpath>
+			<value>
+				<recipeMaker>
+					<workSpeedStat>MU_UpgradeCreatingSpeed</workSpeedStat>
+					<workSkill>Crafting</workSkill>
+					<unfinishedThingDef>MU_UnfinishedUpgrade_Chip</unfinishedThingDef>
+					<soundWorking>SubcoreEncoder_Working</soundWorking>
+					<skillRequirements>
+						<Crafting>14</Crafting>
+					</skillRequirements>
+				</recipeMaker>
+			</value>
+		</nomatch>
+	</Operation>
+
+	<!-- Command archochip. Chips: psionic (or powerfocus) -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Control"]/costList</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Control"]/costList</xpath>
+			<value>
+				<costList Inherit="False">
+					<Uranium>10</Uranium>
+					<Plasteel>20</Plasteel>
+					<Silver>40</Silver>
+					<Gold>10</Gold>
+					<SubcoreRegular>1</SubcoreRegular>
+					<ArchotechScrap>2</ArchotechScrap>
+				</costList>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Control"]</xpath>
+			<value>
+				<costList Inherit="False">
+					<Uranium>10</Uranium>
+					<Plasteel>20</Plasteel>
+					<Silver>40</Silver>
+					<Gold>10</Gold>
+					<SubcoreRegular>1</SubcoreRegular>
+					<ArchotechScrap>2</ArchotechScrap>
+				</costList>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="APM_PsionicChip"]</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Control"]/costList</xpath>
+			<value>
+				<APM_PsionicChip>1</APM_PsionicChip>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Control"]/costList</xpath>
 			<value>
 				<PowerfocusChip>1</PowerfocusChip>
 			</value>
 		</nomatch>
 	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Control"]/statBases</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Control"]/statBases</xpath>
+			<value>
+				<WorkToMake>30000</WorkToMake>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Control"]</xpath>
+			<value>
+				<statBases>
+					<WorkToMake>30000</WorkToMake>
+				</statBases>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Control"]/recipeMaker</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Control"]/recipeMaker</xpath>
+			<value>
+				<skillRequirements>
+					<Crafting>14</Crafting>
+				</skillRequirements>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Control"]</xpath>
+			<value>
+				<recipeMaker>
+					<workSpeedStat>MU_UpgradeCreatingSpeed</workSpeedStat>
+					<workSkill>Crafting</workSkill>
+					<unfinishedThingDef>MU_UnfinishedUpgrade_Chip</unfinishedThingDef>
+					<soundWorking>SubcoreEncoder_Working</soundWorking>
+					<skillRequirements>
+						<Crafting>14</Crafting>
+					</skillRequirements>
+				</recipeMaker>
+			</value>
+		</nomatch>
+	</Operation>
 
-	<!-- Auto repair module: quantum matrix (Alpha Mechs), otherwise nano structuring + powerfocus -->
+	<!-- Perplexed command chip. Chips: psionic (or powerfocus) -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Control"]/costList</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Control"]/costList</xpath>
+			<value>
+				<costList Inherit="False">
+					<Uranium>10</Uranium>
+					<Plasteel>20</Plasteel>
+					<Silver>40</Silver>
+					<Gold>10</Gold>
+					<SubcoreRegular>1</SubcoreRegular>
+					<ArchotechScrap>2</ArchotechScrap>
+				</costList>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Control"]</xpath>
+			<value>
+				<costList Inherit="False">
+					<Uranium>10</Uranium>
+					<Plasteel>20</Plasteel>
+					<Silver>40</Silver>
+					<Gold>10</Gold>
+					<SubcoreRegular>1</SubcoreRegular>
+					<ArchotechScrap>2</ArchotechScrap>
+				</costList>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="APM_PsionicChip"]</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Control"]/costList</xpath>
+			<value>
+				<APM_PsionicChip>1</APM_PsionicChip>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Control"]/costList</xpath>
+			<value>
+				<PowerfocusChip>1</PowerfocusChip>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Control"]/statBases</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Control"]/statBases</xpath>
+			<value>
+				<WorkToMake>30000</WorkToMake>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Control"]</xpath>
+			<value>
+				<statBases>
+					<WorkToMake>30000</WorkToMake>
+				</statBases>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Control"]/recipeMaker</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Control"]/recipeMaker</xpath>
+			<value>
+				<skillRequirements>
+					<Crafting>14</Crafting>
+				</skillRequirements>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Control"]</xpath>
+			<value>
+				<recipeMaker>
+					<workSpeedStat>MU_UpgradeCreatingSpeed</workSpeedStat>
+					<workSkill>Crafting</workSkill>
+					<unfinishedThingDef>MU_UnfinishedUpgrade_Chip</unfinishedThingDef>
+					<soundWorking>SubcoreEncoder_Working</soundWorking>
+					<skillRequirements>
+						<Crafting>14</Crafting>
+					</skillRequirements>
+				</recipeMaker>
+			</value>
+		</nomatch>
+	</Operation>
+
+	<!-- Comprehensive work chip. Chips: quantum computing (or stellar processing, or nano structuring) and powerfocus -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_ArchoChip_ComprehensiveWork"]/costList</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_ComprehensiveWork"]/costList</xpath>
+			<value>
+				<costList Inherit="False">
+					<Uranium>10</Uranium>
+					<Plasteel>20</Plasteel>
+					<Silver>40</Silver>
+					<Gold>10</Gold>
+					<SubcoreRegular>1</SubcoreRegular>
+					<ArchotechScrap>3</ArchotechScrap>
+				</costList>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_ComprehensiveWork"]</xpath>
+			<value>
+				<costList Inherit="False">
+					<Uranium>10</Uranium>
+					<Plasteel>20</Plasteel>
+					<Silver>40</Silver>
+					<Gold>10</Gold>
+					<SubcoreRegular>1</SubcoreRegular>
+					<ArchotechScrap>3</ArchotechScrap>
+				</costList>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MAP_QuantumComputingChip"]</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_ComprehensiveWork"]/costList</xpath>
+			<value>
+				<MAP_QuantumComputingChip>1</MAP_QuantumComputingChip>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationConditional">
+			<xpath>/Defs/ThingDef[defName="AM_StellarProcessingChip"]</xpath>
+			<match Class="PatchOperationAdd">
+				<xpath>/Defs/ThingDef[defName="MU_ArchoChip_ComprehensiveWork"]/costList</xpath>
+				<value>
+					<AM_StellarProcessingChip>1</AM_StellarProcessingChip>
+				</value>
+			</match>
+			<nomatch Class="PatchOperationAdd">
+				<xpath>/Defs/ThingDef[defName="MU_ArchoChip_ComprehensiveWork"]/costList</xpath>
+				<value>
+					<NanostructuringChip>1</NanostructuringChip>
+				</value>
+			</nomatch>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThingDef[defName="MU_ArchoChip_ComprehensiveWork"]/costList</xpath>
+		<value>
+			<PowerfocusChip>1</PowerfocusChip>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_ArchoChip_ComprehensiveWork"]/statBases</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_ComprehensiveWork"]/statBases</xpath>
+			<value>
+				<WorkToMake>50000</WorkToMake>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_ComprehensiveWork"]</xpath>
+			<value>
+				<statBases>
+					<WorkToMake>50000</WorkToMake>
+				</statBases>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_ArchoChip_ComprehensiveWork"]/recipeMaker</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_ComprehensiveWork"]/recipeMaker</xpath>
+			<value>
+				<skillRequirements>
+					<Crafting>16</Crafting>
+				</skillRequirements>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoChip_ComprehensiveWork"]</xpath>
+			<value>
+				<recipeMaker>
+					<workSpeedStat>MU_UpgradeCreatingSpeed</workSpeedStat>
+					<workSkill>Crafting</workSkill>
+					<unfinishedThingDef>MU_UnfinishedUpgrade_Chip</unfinishedThingDef>
+					<soundWorking>SubcoreEncoder_Working</soundWorking>
+					<skillRequirements>
+						<Crafting>16</Crafting>
+					</skillRequirements>
+				</recipeMaker>
+			</value>
+		</nomatch>
+	</Operation>
+
+	<!-- Melee archomodule. Chips: stellar processing (or nano structuring) -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_ArchoModule_Melee"]/costList</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoModule_Melee"]/costList</xpath>
+			<value>
+				<costList Inherit="False">
+					<Uranium>20</Uranium>
+					<Plasteel>40</Plasteel>
+					<Silver>40</Silver>
+					<Gold>10</Gold>
+					<ArchotechScrap>3</ArchotechScrap>
+				</costList>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoModule_Melee"]</xpath>
+			<value>
+				<costList Inherit="False">
+					<Uranium>20</Uranium>
+					<Plasteel>40</Plasteel>
+					<Silver>40</Silver>
+					<Gold>10</Gold>
+					<ArchotechScrap>3</ArchotechScrap>
+				</costList>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="AM_StellarProcessingChip"]</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoModule_Melee"]/costList</xpath>
+			<value>
+				<AM_StellarProcessingChip>1</AM_StellarProcessingChip>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoModule_Melee"]/costList</xpath>
+			<value>
+				<NanostructuringChip>1</NanostructuringChip>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_ArchoModule_Melee"]/statBases</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoModule_Melee"]/statBases</xpath>
+			<value>
+				<WorkToMake>50000</WorkToMake>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoModule_Melee"]</xpath>
+			<value>
+				<statBases>
+					<WorkToMake>50000</WorkToMake>
+				</statBases>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_ArchoModule_Melee"]/recipeMaker</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoModule_Melee"]/recipeMaker</xpath>
+			<value>
+				<skillRequirements>
+					<Crafting>16</Crafting>
+				</skillRequirements>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoModule_Melee"]</xpath>
+			<value>
+				<recipeMaker>
+					<workSpeedStat>MU_UpgradeCreatingSpeed</workSpeedStat>
+					<workSkill>Crafting</workSkill>
+					<unfinishedThingDef>MU_UnfinishedUpgrade_Module</unfinishedThingDef>
+					<soundWorking>SubcoreEncoder_Working</soundWorking>
+					<skillRequirements>
+						<Crafting>16</Crafting>
+					</skillRequirements>
+				</recipeMaker>
+			</value>
+		</nomatch>
+	</Operation>
+
+	<!-- Perplexed melee module. Chips: extrasensory (or powerfocus) -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_PerplexModule_Melee"]/costList</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexModule_Melee"]/costList</xpath>
+			<value>
+				<costList Inherit="False">
+					<Uranium>20</Uranium>
+					<Plasteel>40</Plasteel>
+					<Silver>40</Silver>
+					<Gold>10</Gold>
+					<ArchotechScrap>3</ArchotechScrap>
+				</costList>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexModule_Melee"]</xpath>
+			<value>
+				<costList Inherit="False">
+					<Uranium>20</Uranium>
+					<Plasteel>40</Plasteel>
+					<Silver>40</Silver>
+					<Gold>10</Gold>
+					<ArchotechScrap>3</ArchotechScrap>
+				</costList>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="APM_ExtraChip"]</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexModule_Melee"]/costList</xpath>
+			<value>
+				<APM_ExtraChip>1</APM_ExtraChip>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexModule_Melee"]/costList</xpath>
+			<value>
+				<PowerfocusChip>1</PowerfocusChip>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_PerplexModule_Melee"]/statBases</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexModule_Melee"]/statBases</xpath>
+			<value>
+				<WorkToMake>50000</WorkToMake>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexModule_Melee"]</xpath>
+			<value>
+				<statBases>
+					<WorkToMake>50000</WorkToMake>
+				</statBases>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_PerplexModule_Melee"]/recipeMaker</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexModule_Melee"]/recipeMaker</xpath>
+			<value>
+				<skillRequirements>
+					<Crafting>16</Crafting>
+				</skillRequirements>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexModule_Melee"]</xpath>
+			<value>
+				<recipeMaker>
+					<workSpeedStat>MU_UpgradeCreatingSpeed</workSpeedStat>
+					<workSkill>Crafting</workSkill>
+					<unfinishedThingDef>MU_UnfinishedUpgrade_Module</unfinishedThingDef>
+					<soundWorking>SubcoreEncoder_Working</soundWorking>
+					<skillRequirements>
+						<Crafting>16</Crafting>
+					</skillRequirements>
+				</recipeMaker>
+			</value>
+		</nomatch>
+	</Operation>
+
+	<!-- Ranged archomodule. Chips: hyper-linkage (or nano structuring) -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_ArchoModule_Ranged"]/costList</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoModule_Ranged"]/costList</xpath>
+			<value>
+				<costList Inherit="False">
+					<Uranium>20</Uranium>
+					<Plasteel>40</Plasteel>
+					<Silver>40</Silver>
+					<Gold>10</Gold>
+					<ArchotechScrap>3</ArchotechScrap>
+				</costList>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoModule_Ranged"]</xpath>
+			<value>
+				<costList Inherit="False">
+					<Uranium>20</Uranium>
+					<Plasteel>40</Plasteel>
+					<Silver>40</Silver>
+					<Gold>10</Gold>
+					<ArchotechScrap>3</ArchotechScrap>
+				</costList>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="AM_HyperLinkageChip"]</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoModule_Ranged"]/costList</xpath>
+			<value>
+				<AM_HyperLinkageChip>1</AM_HyperLinkageChip>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoModule_Ranged"]/costList</xpath>
+			<value>
+				<NanostructuringChip>1</NanostructuringChip>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_ArchoModule_Ranged"]/statBases</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoModule_Ranged"]/statBases</xpath>
+			<value>
+				<WorkToMake>50000</WorkToMake>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoModule_Ranged"]</xpath>
+			<value>
+				<statBases>
+					<WorkToMake>50000</WorkToMake>
+				</statBases>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_ArchoModule_Ranged"]/recipeMaker</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoModule_Ranged"]/recipeMaker</xpath>
+			<value>
+				<skillRequirements>
+					<Crafting>16</Crafting>
+				</skillRequirements>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoModule_Ranged"]</xpath>
+			<value>
+				<recipeMaker>
+					<workSpeedStat>MU_UpgradeCreatingSpeed</workSpeedStat>
+					<workSkill>Crafting</workSkill>
+					<unfinishedThingDef>MU_UnfinishedUpgrade_Module</unfinishedThingDef>
+					<soundWorking>SubcoreEncoder_Working</soundWorking>
+					<skillRequirements>
+						<Crafting>16</Crafting>
+					</skillRequirements>
+				</recipeMaker>
+			</value>
+		</nomatch>
+	</Operation>
+
+	<!-- Perplexed ranged module. Chips: crystallization (or powerfocus) -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_PerplexModule_Ranged"]/costList</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexModule_Ranged"]/costList</xpath>
+			<value>
+				<costList Inherit="False">
+					<Uranium>20</Uranium>
+					<Plasteel>40</Plasteel>
+					<Silver>40</Silver>
+					<Gold>10</Gold>
+					<ArchotechScrap>3</ArchotechScrap>
+				</costList>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexModule_Ranged"]</xpath>
+			<value>
+				<costList Inherit="False">
+					<Uranium>20</Uranium>
+					<Plasteel>40</Plasteel>
+					<Silver>40</Silver>
+					<Gold>10</Gold>
+					<ArchotechScrap>3</ArchotechScrap>
+				</costList>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="RP_CrystallizationChip"]</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexModule_Ranged"]/costList</xpath>
+			<value>
+				<RP_CrystallizationChip>1</RP_CrystallizationChip>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexModule_Ranged"]/costList</xpath>
+			<value>
+				<PowerfocusChip>1</PowerfocusChip>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_PerplexModule_Ranged"]/statBases</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexModule_Ranged"]/statBases</xpath>
+			<value>
+				<WorkToMake>50000</WorkToMake>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexModule_Ranged"]</xpath>
+			<value>
+				<statBases>
+					<WorkToMake>50000</WorkToMake>
+				</statBases>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_PerplexModule_Ranged"]/recipeMaker</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexModule_Ranged"]/recipeMaker</xpath>
+			<value>
+				<skillRequirements>
+					<Crafting>16</Crafting>
+				</skillRequirements>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexModule_Ranged"]</xpath>
+			<value>
+				<recipeMaker>
+					<workSpeedStat>MU_UpgradeCreatingSpeed</workSpeedStat>
+					<workSkill>Crafting</workSkill>
+					<unfinishedThingDef>MU_UnfinishedUpgrade_Module</unfinishedThingDef>
+					<soundWorking>SubcoreEncoder_Working</soundWorking>
+					<skillRequirements>
+						<Crafting>16</Crafting>
+					</skillRequirements>
+				</recipeMaker>
+			</value>
+		</nomatch>
+	</Operation>
+
+	<!-- Durability archomodule. Chips: giganticforce (or nano structuring) -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_ArchoModule_Robust"]/costList</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoModule_Robust"]/costList</xpath>
+			<value>
+				<costList Inherit="False">
+					<Uranium>20</Uranium>
+					<Plasteel>40</Plasteel>
+					<Silver>40</Silver>
+					<Gold>10</Gold>
+					<ArchotechScrap>3</ArchotechScrap>
+				</costList>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoModule_Robust"]</xpath>
+			<value>
+				<costList Inherit="False">
+					<Uranium>20</Uranium>
+					<Plasteel>40</Plasteel>
+					<Silver>40</Silver>
+					<Gold>10</Gold>
+					<ArchotechScrap>3</ArchotechScrap>
+				</costList>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="RP_GiganticforceChip"]</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoModule_Robust"]/costList</xpath>
+			<value>
+				<RP_GiganticforceChip>1</RP_GiganticforceChip>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoModule_Robust"]/costList</xpath>
+			<value>
+				<NanostructuringChip>1</NanostructuringChip>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_ArchoModule_Robust"]/statBases</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoModule_Robust"]/statBases</xpath>
+			<value>
+				<WorkToMake>50000</WorkToMake>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoModule_Robust"]</xpath>
+			<value>
+				<statBases>
+					<WorkToMake>50000</WorkToMake>
+				</statBases>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_ArchoModule_Robust"]/recipeMaker</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoModule_Robust"]/recipeMaker</xpath>
+			<value>
+				<skillRequirements>
+					<Crafting>16</Crafting>
+				</skillRequirements>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoModule_Robust"]</xpath>
+			<value>
+				<recipeMaker>
+					<workSpeedStat>MU_UpgradeCreatingSpeed</workSpeedStat>
+					<workSkill>Crafting</workSkill>
+					<unfinishedThingDef>MU_UnfinishedUpgrade_Module</unfinishedThingDef>
+					<soundWorking>SubcoreEncoder_Working</soundWorking>
+					<skillRequirements>
+						<Crafting>16</Crafting>
+					</skillRequirements>
+				</recipeMaker>
+			</value>
+		</nomatch>
+	</Operation>
+
+	<!-- Perplexed durability module. Chips: circulation (or powerfocus) -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_PerplexModule_Robust"]/costList</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexModule_Robust"]/costList</xpath>
+			<value>
+				<costList Inherit="False">
+					<Uranium>20</Uranium>
+					<Plasteel>40</Plasteel>
+					<Silver>40</Silver>
+					<Gold>10</Gold>
+					<ArchotechScrap>3</ArchotechScrap>
+				</costList>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexModule_Robust"]</xpath>
+			<value>
+				<costList Inherit="False">
+					<Uranium>20</Uranium>
+					<Plasteel>40</Plasteel>
+					<Silver>40</Silver>
+					<Gold>10</Gold>
+					<ArchotechScrap>3</ArchotechScrap>
+				</costList>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="RP_CirculationChip"]</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexModule_Robust"]/costList</xpath>
+			<value>
+				<RP_CirculationChip>1</RP_CirculationChip>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexModule_Robust"]/costList</xpath>
+			<value>
+				<PowerfocusChip>1</PowerfocusChip>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_PerplexModule_Robust"]/statBases</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexModule_Robust"]/statBases</xpath>
+			<value>
+				<WorkToMake>50000</WorkToMake>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexModule_Robust"]</xpath>
+			<value>
+				<statBases>
+					<WorkToMake>50000</WorkToMake>
+				</statBases>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_PerplexModule_Robust"]/recipeMaker</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexModule_Robust"]/recipeMaker</xpath>
+			<value>
+				<skillRequirements>
+					<Crafting>16</Crafting>
+				</skillRequirements>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexModule_Robust"]</xpath>
+			<value>
+				<recipeMaker>
+					<workSpeedStat>MU_UpgradeCreatingSpeed</workSpeedStat>
+					<workSkill>Crafting</workSkill>
+					<unfinishedThingDef>MU_UnfinishedUpgrade_Module</unfinishedThingDef>
+					<soundWorking>SubcoreEncoder_Working</soundWorking>
+					<skillRequirements>
+						<Crafting>16</Crafting>
+					</skillRequirements>
+				</recipeMaker>
+			</value>
+		</nomatch>
+	</Operation>
+
+	<!-- Archotech shield module. Chips: nano structuring and circulation (or powerfocus) -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_Module_Shield_Archo"]/costList</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName="MU_Module_Shield_Archo"]/costList</xpath>
+			<value>
+				<costList Inherit="False">
+					<Uranium>20</Uranium>
+					<Plasteel>40</Plasteel>
+					<Silver>40</Silver>
+					<Gold>10</Gold>
+					<ArchotechScrap>3</ArchotechScrap>
+				</costList>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_Module_Shield_Archo"]</xpath>
+			<value>
+				<costList Inherit="False">
+					<Uranium>20</Uranium>
+					<Plasteel>40</Plasteel>
+					<Silver>40</Silver>
+					<Gold>10</Gold>
+					<ArchotechScrap>3</ArchotechScrap>
+				</costList>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThingDef[defName="MU_Module_Shield_Archo"]/costList</xpath>
+		<value>
+			<NanostructuringChip>1</NanostructuringChip>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="RP_CirculationChip"]</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_Module_Shield_Archo"]/costList</xpath>
+			<value>
+				<RP_CirculationChip>1</RP_CirculationChip>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_Module_Shield_Archo"]/costList</xpath>
+			<value>
+				<PowerfocusChip>1</PowerfocusChip>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_Module_Shield_Archo"]/statBases</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_Module_Shield_Archo"]/statBases</xpath>
+			<value>
+				<WorkToMake>60000</WorkToMake>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_Module_Shield_Archo"]</xpath>
+			<value>
+				<statBases>
+					<WorkToMake>60000</WorkToMake>
+				</statBases>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_Module_Shield_Archo"]/recipeMaker</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_Module_Shield_Archo"]/recipeMaker</xpath>
+			<value>
+				<skillRequirements>
+					<Crafting>16</Crafting>
+				</skillRequirements>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_Module_Shield_Archo"]</xpath>
+			<value>
+				<recipeMaker>
+					<workSpeedStat>MU_UpgradeCreatingSpeed</workSpeedStat>
+					<workSkill>Crafting</workSkill>
+					<unfinishedThingDef>MU_UnfinishedUpgrade_Shield</unfinishedThingDef>
+					<soundWorking>SubcoreEncoder_Working</soundWorking>
+					<skillRequirements>
+						<Crafting>16</Crafting>
+					</skillRequirements>
+				</recipeMaker>
+			</value>
+		</nomatch>
+	</Operation>
+
+	<!-- Psychic shock inducer. Chips: extrasensory (or tychfor castechip, or nano structuring) -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_ArchoInducer_PsychicShock"]/costList</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoInducer_PsychicShock"]/costList</xpath>
+			<value>
+				<costList Inherit="False">
+					<Uranium>20</Uranium>
+					<Plasteel>40</Plasteel>
+					<Silver>40</Silver>
+					<Gold>10</Gold>
+					<ArchotechScrap>3</ArchotechScrap>
+				</costList>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoInducer_PsychicShock"]</xpath>
+			<value>
+				<costList Inherit="False">
+					<Uranium>20</Uranium>
+					<Plasteel>40</Plasteel>
+					<Silver>40</Silver>
+					<Gold>10</Gold>
+					<ArchotechScrap>3</ArchotechScrap>
+				</costList>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="APM_ExtraChip"]</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoInducer_PsychicShock"]/costList</xpath>
+			<value>
+				<APM_ExtraChip>1</APM_ExtraChip>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationConditional">
+			<xpath>/Defs/ThingDef[defName="TychforCasteChip"]</xpath>
+			<match Class="PatchOperationAdd">
+				<xpath>/Defs/ThingDef[defName="MU_ArchoInducer_PsychicShock"]/costList</xpath>
+				<value>
+					<TychforCasteChip>1</TychforCasteChip>
+				</value>
+			</match>
+			<nomatch Class="PatchOperationAdd">
+				<xpath>/Defs/ThingDef[defName="MU_ArchoInducer_PsychicShock"]/costList</xpath>
+				<value>
+					<NanostructuringChip>1</NanostructuringChip>
+				</value>
+			</nomatch>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_ArchoInducer_PsychicShock"]/statBases</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoInducer_PsychicShock"]/statBases</xpath>
+			<value>
+				<WorkToMake>50000</WorkToMake>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoInducer_PsychicShock"]</xpath>
+			<value>
+				<statBases>
+					<WorkToMake>50000</WorkToMake>
+				</statBases>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_ArchoInducer_PsychicShock"]/recipeMaker</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoInducer_PsychicShock"]/recipeMaker</xpath>
+			<value>
+				<skillRequirements>
+					<Crafting>16</Crafting>
+				</skillRequirements>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoInducer_PsychicShock"]</xpath>
+			<value>
+				<recipeMaker>
+					<workSpeedStat>MU_UpgradeCreatingSpeed</workSpeedStat>
+					<workSkill>Crafting</workSkill>
+					<unfinishedThingDef>MU_UnfinishedUpgrade_Misc</unfinishedThingDef>
+					<soundWorking>SubcoreEncoder_Working</soundWorking>
+					<skillRequirements>
+						<Crafting>16</Crafting>
+					</skillRequirements>
+				</recipeMaker>
+			</value>
+		</nomatch>
+	</Operation>
+
+	<!-- Psychic insanity inducer. Chips: nano structuring -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_ArchoInducer_PsychicInsanity"]/costList</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoInducer_PsychicInsanity"]/costList</xpath>
+			<value>
+				<costList Inherit="False">
+					<Uranium>20</Uranium>
+					<Plasteel>40</Plasteel>
+					<Silver>40</Silver>
+					<Gold>10</Gold>
+					<ArchotechScrap>3</ArchotechScrap>
+				</costList>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoInducer_PsychicInsanity"]</xpath>
+			<value>
+				<costList Inherit="False">
+					<Uranium>20</Uranium>
+					<Plasteel>40</Plasteel>
+					<Silver>40</Silver>
+					<Gold>10</Gold>
+					<ArchotechScrap>3</ArchotechScrap>
+				</costList>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThingDef[defName="MU_ArchoInducer_PsychicInsanity"]/costList</xpath>
+		<value>
+			<NanostructuringChip>1</NanostructuringChip>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_ArchoInducer_PsychicInsanity"]/statBases</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoInducer_PsychicInsanity"]/statBases</xpath>
+			<value>
+				<WorkToMake>50000</WorkToMake>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoInducer_PsychicInsanity"]</xpath>
+			<value>
+				<statBases>
+					<WorkToMake>50000</WorkToMake>
+				</statBases>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_ArchoInducer_PsychicInsanity"]/recipeMaker</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoInducer_PsychicInsanity"]/recipeMaker</xpath>
+			<value>
+				<skillRequirements>
+					<Crafting>16</Crafting>
+				</skillRequirements>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoInducer_PsychicInsanity"]</xpath>
+			<value>
+				<recipeMaker>
+					<workSpeedStat>MU_UpgradeCreatingSpeed</workSpeedStat>
+					<workSkill>Crafting</workSkill>
+					<unfinishedThingDef>MU_UnfinishedUpgrade_Misc</unfinishedThingDef>
+					<soundWorking>SubcoreEncoder_Working</soundWorking>
+					<skillRequirements>
+						<Crafting>16</Crafting>
+					</skillRequirements>
+				</recipeMaker>
+			</value>
+		</nomatch>
+	</Operation>
+
+	<!-- Archoteleporter. Chips: psyflux (or nano structuring) and starfire (or powerfocus) -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_ArchoTeleporter"]/costList</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoTeleporter"]/costList</xpath>
+			<value>
+				<costList Inherit="False">
+					<Uranium>20</Uranium>
+					<Plasteel>40</Plasteel>
+					<Silver>40</Silver>
+					<Gold>10</Gold>
+					<ArchotechScrap>4</ArchotechScrap>
+				</costList>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoTeleporter"]</xpath>
+			<value>
+				<costList Inherit="False">
+					<Uranium>20</Uranium>
+					<Plasteel>40</Plasteel>
+					<Silver>40</Silver>
+					<Gold>10</Gold>
+					<ArchotechScrap>4</ArchotechScrap>
+				</costList>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="APM_PsyfluxChip"]</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoTeleporter"]/costList</xpath>
+			<value>
+				<APM_PsyfluxChip>1</APM_PsyfluxChip>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoTeleporter"]/costList</xpath>
+			<value>
+				<NanostructuringChip>1</NanostructuringChip>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="SA_StarfireChip"]</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoTeleporter"]/costList</xpath>
+			<value>
+				<SA_StarfireChip>1</SA_StarfireChip>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoTeleporter"]/costList</xpath>
+			<value>
+				<PowerfocusChip>1</PowerfocusChip>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_ArchoTeleporter"]/statBases</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoTeleporter"]/statBases</xpath>
+			<value>
+				<WorkToMake>65000</WorkToMake>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoTeleporter"]</xpath>
+			<value>
+				<statBases>
+					<WorkToMake>65000</WorkToMake>
+				</statBases>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_ArchoTeleporter"]/recipeMaker</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoTeleporter"]/recipeMaker</xpath>
+			<value>
+				<skillRequirements>
+					<Crafting>18</Crafting>
+				</skillRequirements>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoTeleporter"]</xpath>
+			<value>
+				<recipeMaker>
+					<workSpeedStat>MU_UpgradeCreatingSpeed</workSpeedStat>
+					<workSkill>Crafting</workSkill>
+					<unfinishedThingDef>MU_UnfinishedUpgrade_Misc</unfinishedThingDef>
+					<soundWorking>SubcoreEncoder_Working</soundWorking>
+					<skillRequirements>
+						<Crafting>18</Crafting>
+					</skillRequirements>
+				</recipeMaker>
+			</value>
+		</nomatch>
+	</Operation>
+
+	<!-- Archotech cargo cell. Chips: powerfocus -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_CargoCell_Archotech"]/costList</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName="MU_CargoCell_Archotech"]/costList</xpath>
+			<value>
+				<costList Inherit="False">
+					<Plasteel>40</Plasteel>
+					<Silver>40</Silver>
+					<Gold>10</Gold>
+					<ArchotechScrap>2</ArchotechScrap>
+				</costList>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_CargoCell_Archotech"]</xpath>
+			<value>
+				<costList Inherit="False">
+					<Plasteel>40</Plasteel>
+					<Silver>40</Silver>
+					<Gold>10</Gold>
+					<ArchotechScrap>2</ArchotechScrap>
+				</costList>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThingDef[defName="MU_CargoCell_Archotech"]/costList</xpath>
+		<value>
+			<PowerfocusChip>1</PowerfocusChip>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_CargoCell_Archotech"]/statBases/WorkToMake</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName="MU_CargoCell_Archotech"]/statBases/WorkToMake</xpath>
+			<value>
+				<WorkToMake>35000</WorkToMake>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_CargoCell_Archotech"]/statBases</xpath>
+			<value>
+				<WorkToMake>35000</WorkToMake>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_CargoCell_Archotech"]/recipeMaker</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_CargoCell_Archotech"]/recipeMaker</xpath>
+			<value>
+				<skillRequirements>
+					<Crafting>14</Crafting>
+				</skillRequirements>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_CargoCell_Archotech"]</xpath>
+			<value>
+				<recipeMaker>
+					<workSpeedStat>MU_UpgradeCreatingSpeed</workSpeedStat>
+					<workSkill>Crafting</workSkill>
+					<unfinishedThingDef>MU_UnfinishedUpgrade_Misc</unfinishedThingDef>
+					<soundWorking>SubcoreEncoder_Working</soundWorking>
+					<skillRequirements>
+						<Crafting>14</Crafting>
+					</skillRequirements>
+				</recipeMaker>
+			</value>
+		</nomatch>
+	</Operation>
+
+	<!-- Auto repair module. Chips: quantum matrix (or nano structuring + powerfocus) -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_ArchoModule_AutoRepair"]/costList</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoModule_AutoRepair"]/costList</xpath>
+			<value>
+				<costList Inherit="False">
+					<Uranium>20</Uranium>
+					<Plasteel>100</Plasteel>
+					<Silver>40</Silver>
+					<Gold>10</Gold>
+					<ComponentSpacer>6</ComponentSpacer>
+					<Neutroamine>20</Neutroamine>
+					<ArchotechScrap>4</ArchotechScrap>
+				</costList>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoModule_AutoRepair"]</xpath>
+			<value>
+				<costList Inherit="False">
+					<Uranium>20</Uranium>
+					<Plasteel>100</Plasteel>
+					<Silver>40</Silver>
+					<Gold>10</Gold>
+					<ComponentSpacer>6</ComponentSpacer>
+					<Neutroamine>20</Neutroamine>
+					<ArchotechScrap>4</ArchotechScrap>
+				</costList>
+			</value>
+		</nomatch>
+	</Operation>
 	<Operation Class="PatchOperationConditional">
 		<xpath>/Defs/ThingDef[defName="AM_QuantumMatrixChip"]</xpath>
 		<match Class="PatchOperationAdd">
@@ -449,24 +1807,605 @@
 			</value>
 		</nomatch>
 	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_ArchoModule_AutoRepair"]/statBases</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoModule_AutoRepair"]/statBases</xpath>
+			<value>
+				<WorkToMake>75000</WorkToMake>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoModule_AutoRepair"]</xpath>
+			<value>
+				<statBases>
+					<WorkToMake>75000</WorkToMake>
+				</statBases>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_ArchoModule_AutoRepair"]/recipeMaker</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoModule_AutoRepair"]/recipeMaker</xpath>
+			<value>
+				<skillRequirements>
+					<Crafting>18</Crafting>
+				</skillRequirements>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoModule_AutoRepair"]</xpath>
+			<value>
+				<recipeMaker>
+					<workSpeedStat>MU_UpgradeCreatingSpeed</workSpeedStat>
+					<workSkill>Crafting</workSkill>
+					<unfinishedThingDef>MU_UnfinishedUpgrade_Module</unfinishedThingDef>
+					<soundWorking>SubcoreEncoder_Working</soundWorking>
+					<skillRequirements>
+						<Crafting>18</Crafting>
+					</skillRequirements>
+				</recipeMaker>
+			</value>
+		</nomatch>
+	</Operation>
 
-	<!-- Perplex repeater and archo exterminator: no chips in the original recipe. They do not inherit costs, so they need their own fragments -->
+	<!-- Perplex turret. Chips: ocular harmonizer (or powerfocus) -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_PerplexTurret"]/costList</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexTurret"]/costList</xpath>
+			<value>
+				<costList Inherit="False">
+					<Uranium>20</Uranium>
+					<Plasteel>40</Plasteel>
+					<Silver>40</Silver>
+					<Gold>10</Gold>
+					<ArchotechScrap>3</ArchotechScrap>
+				</costList>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexTurret"]</xpath>
+			<value>
+				<costList Inherit="False">
+					<Uranium>20</Uranium>
+					<Plasteel>40</Plasteel>
+					<Silver>40</Silver>
+					<Gold>10</Gold>
+					<ArchotechScrap>3</ArchotechScrap>
+				</costList>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="APM_OcularChip"]</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexTurret"]/costList</xpath>
+			<value>
+				<APM_OcularChip>1</APM_OcularChip>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexTurret"]/costList</xpath>
+			<value>
+				<PowerfocusChip>1</PowerfocusChip>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_PerplexTurret"]/statBases</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexTurret"]/statBases</xpath>
+			<value>
+				<WorkToMake>60000</WorkToMake>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexTurret"]</xpath>
+			<value>
+				<statBases>
+					<WorkToMake>60000</WorkToMake>
+				</statBases>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_PerplexTurret"]/recipeMaker</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexTurret"]/recipeMaker</xpath>
+			<value>
+				<skillRequirements>
+					<Crafting>16</Crafting>
+				</skillRequirements>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexTurret"]</xpath>
+			<value>
+				<recipeMaker>
+					<workSpeedStat>MU_UpgradeCreatingSpeed</workSpeedStat>
+					<workSkill>Crafting</workSkill>
+					<unfinishedThingDef>MU_UnfinishedUpgrade_Misc</unfinishedThingDef>
+					<soundWorking>SubcoreEncoder_Working</soundWorking>
+					<skillRequirements>
+						<Crafting>16</Crafting>
+					</skillRequirements>
+				</recipeMaker>
+			</value>
+		</nomatch>
+	</Operation>
+
+	<!-- Perplex repeater. Chips: crystallization (or powerfocus) and signal -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_PerplexRepeater"]/costList</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexRepeater"]/costList</xpath>
+			<value>
+				<costList Inherit="False">
+					<Uranium>130</Uranium>
+					<Plasteel>110</Plasteel>
+					<Silver>35</Silver>
+					<Gold>20</Gold>
+					<ArchotechScrap>4</ArchotechScrap>
+				</costList>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexRepeater"]</xpath>
+			<value>
+				<costList Inherit="False">
+					<Uranium>130</Uranium>
+					<Plasteel>110</Plasteel>
+					<Silver>35</Silver>
+					<Gold>20</Gold>
+					<ArchotechScrap>4</ArchotechScrap>
+				</costList>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="RP_CrystallizationChip"]</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexRepeater"]/costList</xpath>
+			<value>
+				<RP_CrystallizationChip>1</RP_CrystallizationChip>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexRepeater"]/costList</xpath>
+			<value>
+				<PowerfocusChip>1</PowerfocusChip>
+			</value>
+		</nomatch>
+	</Operation>
 	<Operation Class="PatchOperationAdd">
 		<xpath>/Defs/ThingDef[defName="MU_PerplexRepeater"]/costList</xpath>
 		<value>
-			<ArchotechScrap>15</ArchotechScrap>
+			<SignalChip>1</SignalChip>
 		</value>
 	</Operation>
-	<Operation Class="PatchOperationAdd">
-		<xpath>/Defs/ThingDef[defName="MU_ArchoExterminator"]/costList</xpath>
-		<value>
-			<ArchotechScrap>30</ArchotechScrap>
-		</value>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_PerplexRepeater"]/statBases</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexRepeater"]/statBases</xpath>
+			<value>
+				<WorkToMake>90000</WorkToMake>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexRepeater"]</xpath>
+			<value>
+				<statBases>
+					<WorkToMake>90000</WorkToMake>
+				</statBases>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_PerplexRepeater"]/recipeMaker</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexRepeater"]/recipeMaker</xpath>
+			<value>
+				<skillRequirements>
+					<Crafting>18</Crafting>
+				</skillRequirements>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_PerplexRepeater"]</xpath>
+			<value>
+				<recipeMaker>
+					<workSpeedStat>MU_UpgradeCreatingSpeed</workSpeedStat>
+					<workSkill>Crafting</workSkill>
+					<unfinishedThingDef>MU_UnfinishedUpgrade_Misc</unfinishedThingDef>
+					<soundWorking>SubcoreEncoder_Working</soundWorking>
+					<skillRequirements>
+						<Crafting>18</Crafting>
+					</skillRequirements>
+				</recipeMaker>
+			</value>
+		</nomatch>
 	</Operation>
 
+	<!-- Archo exterminator. Chips: starfire (or nano structuring) and hyper-linkage (or powerfocus) -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_ArchoExterminator"]/costList</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoExterminator"]/costList</xpath>
+			<value>
+				<costList Inherit="False">
+					<Uranium>65</Uranium>
+					<Plasteel>125</Plasteel>
+					<Silver>80</Silver>
+					<Gold>35</Gold>
+					<ArchotechScrap>5</ArchotechScrap>
+				</costList>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoExterminator"]</xpath>
+			<value>
+				<costList Inherit="False">
+					<Uranium>65</Uranium>
+					<Plasteel>125</Plasteel>
+					<Silver>80</Silver>
+					<Gold>35</Gold>
+					<ArchotechScrap>5</ArchotechScrap>
+				</costList>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="SA_StarfireChip"]</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoExterminator"]/costList</xpath>
+			<value>
+				<SA_StarfireChip>1</SA_StarfireChip>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoExterminator"]/costList</xpath>
+			<value>
+				<NanostructuringChip>1</NanostructuringChip>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="AM_HyperLinkageChip"]</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoExterminator"]/costList</xpath>
+			<value>
+				<AM_HyperLinkageChip>1</AM_HyperLinkageChip>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoExterminator"]/costList</xpath>
+			<value>
+				<PowerfocusChip>1</PowerfocusChip>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_ArchoExterminator"]/statBases</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoExterminator"]/statBases</xpath>
+			<value>
+				<WorkToMake>120000</WorkToMake>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoExterminator"]</xpath>
+			<value>
+				<statBases>
+					<WorkToMake>120000</WorkToMake>
+				</statBases>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="MU_ArchoExterminator"]/recipeMaker</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoExterminator"]/recipeMaker</xpath>
+			<value>
+				<skillRequirements>
+					<Crafting>20</Crafting>
+				</skillRequirements>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName="MU_ArchoExterminator"]</xpath>
+			<value>
+				<recipeMaker>
+					<workSpeedStat>MU_UpgradeCreatingSpeed</workSpeedStat>
+					<workSkill>Crafting</workSkill>
+					<unfinishedThingDef>MU_UnfinishedUpgrade_Misc</unfinishedThingDef>
+					<soundWorking>SubcoreEncoder_Working</soundWorking>
+					<skillRequirements>
+						<Crafting>20</Crafting>
+					</skillRequirements>
+				</recipeMaker>
+			</value>
+		</nomatch>
+	</Operation>
+
+	<!-- Titanium (Expanded Materials - Metals) -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="EM_Titanium"]</xpath>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationAdd">
+					<xpath>/Defs/ThingDef[defName="MU_ArchoModule_Robust"]/costList</xpath>
+					<value>
+						<EM_Titanium>40</EM_Titanium>
+					</value>
+				</li>
+				<li Class="PatchOperationAdd">
+					<xpath>/Defs/ThingDef[defName="MU_PerplexModule_Robust"]/costList</xpath>
+					<value>
+						<EM_Titanium>20</EM_Titanium>
+					</value>
+				</li>
+				<li Class="PatchOperationAdd">
+					<xpath>/Defs/ThingDef[defName="MU_CargoCell_Archotech"]/costList</xpath>
+					<value>
+						<EM_Titanium>30</EM_Titanium>
+					</value>
+				</li>
+				<li Class="PatchOperationAdd">
+					<xpath>/Defs/ThingDef[defName="MU_ArchoModule_AutoRepair"]/costList</xpath>
+					<value>
+						<EM_Titanium>15</EM_Titanium>
+					</value>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+
+	<!-- Germanium (Expanded Materials - Metals) -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="EM_Germanium"]</xpath>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationAdd">
+					<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Ranged"]/costList</xpath>
+					<value>
+						<EM_Germanium>10</EM_Germanium>
+					</value>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+
+	<!-- Silicon (Expanded Materials - Metals) -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="EM_Silicon"]</xpath>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationAdd">
+					<xpath>/Defs/ThingDef[defName="MU_ArchoChip_ComprehensiveWork"]/costList</xpath>
+					<value>
+						<EM_Silicon>20</EM_Silicon>
+					</value>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+
+	<!-- Copper (Expanded Materials - Metals) -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="EM_Copper"]</xpath>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationAdd">
+					<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Control"]/costList</xpath>
+					<value>
+						<EM_Copper>15</EM_Copper>
+					</value>
+				</li>
+				<li Class="PatchOperationAdd">
+					<xpath>/Defs/ThingDef[defName="MU_Module_Shield_Archo" or defName="MU_PerplexTurret"]/costList</xpath>
+					<value>
+						<EM_Copper>20</EM_Copper>
+					</value>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+
+	<!-- Aluminium (Expanded Materials - Metals, with Odyssey) -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="EM_Aluminium"]</xpath>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationAdd">
+					<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Speed"]/costList</xpath>
+					<value>
+						<EM_Aluminium>20</EM_Aluminium>
+					</value>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+
+	<!-- Eltex (Vanilla Psycasts Expanded) -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="VPE_Eltex"]</xpath>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationAdd">
+					<xpath>/Defs/ThingDef[defName="MU_PerplexChip_Melee" or defName="MU_PerplexChip_Ranged" or defName="MU_PerplexChip_Speed" or defName="MU_PerplexChip_Control" or defName="MU_PerplexModule_Melee" or defName="MU_PerplexModule_Ranged" or defName="MU_PerplexModule_Robust"]/costList</xpath>
+					<value>
+						<VPE_Eltex>1</VPE_Eltex>
+					</value>
+				</li>
+				<li Class="PatchOperationAdd">
+					<xpath>/Defs/ThingDef[defName="MU_ArchoInducer_PsychicShock" or defName="MU_ArchoInducer_PsychicInsanity" or defName="MU_ArchoTeleporter"]/costList</xpath>
+					<value>
+						<VPE_Eltex>2</VPE_Eltex>
+					</value>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+
+	<!-- Pyrinth (Epochs - Pyrinth) -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="DV_Pyrinth"]</xpath>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationAdd">
+					<xpath>/Defs/ThingDef[defName="MU_ArchoModule_Ranged"]/costList</xpath>
+					<value>
+						<DV_Pyrinth>15</DV_Pyrinth>
+					</value>
+				</li>
+				<li Class="PatchOperationAdd">
+					<xpath>/Defs/ThingDef[defName="MU_PerplexModule_Ranged"]/costList</xpath>
+					<value>
+						<DV_Pyrinth>10</DV_Pyrinth>
+					</value>
+				</li>
+				<li Class="PatchOperationAdd">
+					<xpath>/Defs/ThingDef[defName="MU_PerplexRepeater"]/costList</xpath>
+					<value>
+						<DV_Pyrinth>20</DV_Pyrinth>
+					</value>
+				</li>
+				<li Class="PatchOperationAdd">
+					<xpath>/Defs/ThingDef[defName="MU_ArchoExterminator"]/costList</xpath>
+					<value>
+						<DV_Pyrinth>40</DV_Pyrinth>
+					</value>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+
+	<!-- Sky steel (Alpha Animals) -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="AA_SkySteel"]</xpath>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationAdd">
+					<xpath>/Defs/ThingDef[defName="MU_ArchoChip_Melee"]/costList</xpath>
+					<value>
+						<AA_SkySteel>10</AA_SkySteel>
+					</value>
+				</li>
+				<li Class="PatchOperationAdd">
+					<xpath>/Defs/ThingDef[defName="MU_ArchoModule_Melee"]/costList</xpath>
+					<value>
+						<AA_SkySteel>25</AA_SkySteel>
+					</value>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+
+	<!-- Gravitonium (GravTech) -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="Gravitonium"]</xpath>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationAdd">
+					<xpath>/Defs/ThingDef[defName="MU_ArchoTeleporter" or defName="MU_CargoCell_Archotech"]/costList</xpath>
+					<value>
+						<Gravitonium>5</Gravitonium>
+					</value>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+
+	<!-- Electrical silver cable (Cables and Plumbing - Spliced and Wyed) -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="Med_ElectricalCableSilver"]</xpath>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationAdd">
+					<xpath>/Defs/ThingDef[defName="MU_Module_Shield_Archo"]/costList</xpath>
+					<value>
+						<Med_ElectricalCableSilver>10</Med_ElectricalCableSilver>
+					</value>
+				</li>
+				<li Class="PatchOperationAdd">
+					<xpath>/Defs/ThingDef[defName="MU_PerplexRepeater"]/costList</xpath>
+					<value>
+						<Med_ElectricalCableSilver>20</Med_ElectricalCableSilver>
+					</value>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+
+	<!-- Electrical gold cable (Cables and Plumbing - Spliced and Wyed) -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="Med_ElectricalCableGold"]</xpath>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationAdd">
+					<xpath>/Defs/ThingDef[defName="MU_ArchoExterminator"]/costList</xpath>
+					<value>
+						<Med_ElectricalCableGold>20</Med_ElectricalCableGold>
+					</value>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+
+	<!-- Electrical wiring (Cables and Plumbing - Spliced and Wyed) -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="Med_ElectricalWiring"]</xpath>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationAdd">
+					<xpath>/Defs/ThingDef[defName="MU_PerplexTurret"]/costList</xpath>
+					<value>
+						<Med_ElectricalWiring>30</Med_ElectricalWiring>
+					</value>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+
+	<!-- Astrofuel (Vanilla Gravship Expanded - Chapter 1) -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName="VGE_Astrofuel"]</xpath>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationAdd">
+					<xpath>/Defs/ThingDef[defName="MU_ArchoExterminator"]/costList</xpath>
+					<value>
+						<VGE_Astrofuel>100</VGE_Astrofuel>
+					</value>
+				</li>
+			</operations>
+		</match>
+	</Operation>
 	<!-- Upgrades extractor: no chips in the original recipe -->
 	<Operation Class="PatchOperationAdd">
 		<xpath>/Defs/RecipeDef[defName="Make_Extractor"]/ingredients</xpath>
+		<value>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>ArchotechScrap</li>
+					</thingDefs>
+				</filter>
+				<count>1</count>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/RecipeDef[defName="Make_Extractor"]/fixedIngredientFilter/thingDefs</xpath>
+		<value>
+			<li>ArchotechScrap</li>
+		</value>
+	</Operation>
+	<!-- Upgrade extractor lance: no chips in the original recipe -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/RecipeDef[defName="Make_ExtractorLance"]/ingredients</xpath>
 		<value>
 			<li>
 				<filter>
@@ -479,30 +2418,16 @@
 		</value>
 	</Operation>
 	<Operation Class="PatchOperationAdd">
-		<xpath>/Defs/RecipeDef[defName="Make_Extractor"]/fixedIngredientFilter/thingDefs</xpath>
-		<value>
-			<li>ArchotechScrap</li>
-		</value>
-	</Operation>
-
-	<!-- Upgrade extractor lance: no chips in the original recipe -->
-	<Operation Class="PatchOperationAdd">
-		<xpath>/Defs/RecipeDef[defName="Make_ExtractorLance"]/ingredients</xpath>
-		<value>
-			<li>
-				<filter>
-					<thingDefs>
-						<li>ArchotechScrap</li>
-					</thingDefs>
-				</filter>
-				<count>5</count>
-			</li>
-		</value>
-	</Operation>
-	<Operation Class="PatchOperationAdd">
 		<xpath>/Defs/RecipeDef[defName="Make_ExtractorLance"]/fixedIngredientFilter/thingDefs</xpath>
 		<value>
 			<li>ArchotechScrap</li>
+		</value>
+	</Operation>
+	<!-- Extractors: 100 hours in the original, brought under the 48 hour cap -->
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/RecipeDef[@Name="MUExtractRecipeBase"]/workAmount</xpath>
+		<value>
+			<workAmount>120000</workAmount>
 		</value>
 	</Operation>
 
